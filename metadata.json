@@ -1,0 +1,6 @@
+{
+  "name": "MovieBuddy",
+  "description": "Weighted undirected user-similarity graph movie recommender dashboard and C adjacency-list visualizer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,685 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieBuddy — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e62252017f47d800===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ADC6FF',
+        'on-primary': '#002E6A',
+        'primary-container': '#3B82F6',
+        'on-primary-container': '#1E1E1E',
+        'secondary': '#4FDBC8',
+        'on-secondary': '#003731',
+        'secondary-container': '#0F766E',
+        'on-secondary-container': '#FFFFFF',
+        'tertiary': '#FFB786',
+        'on-tertiary': '#502400',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0D1426',
+        'on-background': '#F1F5F9',
+        'surface': '#0D1426',
+        'surface-container-lowest': '#080D1A',
+        'surface-container-low': '#131C33',
+        'surface-container': '#18223D',
+        'surface-container-high': '#1F2B4A',
+        'surface-container-highest': '#283659',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#C2C6D6',
+        'outline': '#8C909F',
+        'outline-variant': '#2B3654',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row bg-surface">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-surface-container-low border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">hub</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">MovieBuddy</span>
+      </div>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline-variant text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="sidebar" class="hidden lg:flex lg:w-60 lg:shrink-0 flex-col justify-between min-h-screen bg-surface-container-low border-r border-outline-variant p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand -->
+        <div class="flex items-center justify-between gap-gutter-sm px-2 py-1">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">hub</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">MovieBuddy</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">CS Graph Project</span>
+            </div>
+          </div>
+          <button id="mobile-close-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-surface-container-high text-primary border border-outline-variant">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#explore-movies" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">movie</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Movies</span>
+          </a>
+          <a href="#community" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Community</span>
+          </a>
+          <a href="#recommendations" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">recommend</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Recommendations</span>
+          </a>
+          <a href="#graph-visualization" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Graph Visualization</span>
+          </a>
+          <a href="#how-it-works" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">How It Works</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Active Student & C Engine Status -->
+      <div class="flex flex-col gap-gutter-sm pt-4 border-t border-outline-variant">
+        <div class="flex flex-col gap-1 px-2">
+          <label for="user-switcher" data-design-text-token="label-sm" class="font-label text-label-sm text-outline">Active Sample User</label>
+          <select id="user-switcher" class="w-full rounded bg-surface-container border border-outline-variant text-on-surface text-body-sm font-body px-2.5 py-1.5 focus:border-primary focus:ring-0">
+            <option value="U01" selected>Aarav Patel (U01)</option>
+            <option value="U02">Priya Sharma (U02)</option>
+            <option value="U03">Rohan Verma (U03)</option>
+            <option value="U04">Sneha Nair (U04)</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between px-2 py-1.5 rounded bg-surface-container border border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="C backend connected" class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">graph_engine.c</span>
+          </div>
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center justify-center px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">GCC</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Top Header -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Dashboard</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Weighted undirected user-similarity graph · C adjacency list via PHP bridge
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span id="calc-status" data-design-text-token="mono-sm" class="hidden sm:inline font-mono text-mono-sm text-outline">
+            Last run: 0.4ms
+          </span>
+          <!-- COMPONENT: button-primary -->
+          <button id="recalculate-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Recalculate Graph</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Row 1: Summary Metrics -->
+        <section aria-label="Graph summary metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Selected Favourites</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">U01</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p id="metric-fav-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">4 Movies</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Out of 6 sample catalog titles</p>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Graph Vertices</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">V = 6</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">6 Users</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Linked-list adjacency array</p>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Weighted Edges</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">E = 9</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p id="metric-edge-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">4 Peers</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Connected to active user</p>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Top Similarity Weight</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">Jaccard</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p id="metric-top-weight" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-secondary tabular-nums">0.60</p>
+              <p id="metric-top-peer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Priya Sharma (U02) · 3 shared</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Row 2: Two-Column Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left Column (7 cols): Favourite Movies + Similarity Table -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- Favourite Movies Selection -->
+            <section class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Favourite Movies</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                    Toggle movies to update your node preferences before running the C graph engine.
+                  </p>
+                </div>
+                <a href="#explore-movies" class="text-primary hover:underline shrink-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">View all</span>
+                </a>
+              </div>
+
+              <div id="movies-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+                <!-- Populated by inline script from sample dataset -->
+              </div>
+            </section>
+
+            <!-- User Similarity Weights Table -->
+            <section class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">User Similarity Connections</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                    Weighted undirected edges sorted by shared movie overlap.
+                  </p>
+                </div>
+                <a href="#community" class="text-primary hover:underline shrink-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Community</span>
+                </a>
+              </div>
+
+              <!-- COMPONENT: table-standard -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container-low border border-outline-variant rounded-md">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-container border-b border-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Peer User</span>
+                      </th>
+                      <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Shared Movies</span>
+                      </th>
+                      <th scope="col" class="px-4 py-3 text-on-surface-variant text-right">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Weight</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="similarity-tbody" class="divide-y divide-outline-variant">
+                    <!-- Populated by inline script -->
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Right Column (5 cols): Graph Visualization Preview + Recommendations -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+            <!-- Weighted Graph Visualization Preview -->
+            <section class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-col gap-0.5">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Graph Preview</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Undirected weighted ego network</p>
+                </div>
+                <a href="#graph-visualization" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-secondary hover:text-secondary transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Full Graph</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+
+              <!-- Clean SVG Graph Canvas -->
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-2">
+                <svg id="ego-graph-svg" viewBox="0 0 380 230" class="w-full h-auto" role="img" aria-label="Weighted user similarity graph">
+                  <!-- Edges and nodes rendered by inline script -->
+                </svg>
+              </div>
+
+              <!-- Adjacency List Readout -->
+              <div class="bg-surface-container border border-outline-variant rounded p-3 flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">C Adjacency List (Linked List)</span>
+                <code id="adj-list-code" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary break-all">
+                  U01 -&gt; [U02: 0.60] -&gt; [U03: 0.40] -&gt; [U04: 0.20] -&gt; NULL
+                </code>
+              </div>
+            </section>
+
+            <!-- Recommended Movies -->
+            <section class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recommended For You</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                    Ranked by peer similarity weight
+                  </p>
+                </div>
+                <a href="#recommendations" class="text-primary hover:underline shrink-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">See all</span>
+                </a>
+              </div>
+
+              <div id="recommendations-list" class="flex flex-col gap-gutter-sm">
+                <!-- Populated by inline script -->
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="21b6d0a1d99e0473===../../images/poster_inception.jpg|||e38f7aef0951c543===../../images/poster_interstellar.jpg|||2758350bbff12556===../../images/poster_matrix.jpg|||dfb2f934dbbdd8c9===../../images/poster_parasite.jpg|||cb4efca33d65d066===../../images/poster_dark_knight.jpg|||36ac591d90a8928e===../../images/poster_whiplash.jpg">
+    (function () {
+      const MOVIES = [
+        { id: 'M1', title: 'Inception', year: '2010', genre: 'Sci-Fi', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrBtO0PJtHw77eIL6tTheGxlKbNanYOMJ6gRanPHbxojcJDF4cPHK4FJVqDRNGVD2RWVeC_NmBArfTTEor8LTIxuOXQFidDz0IWM2FZVgHwFlVBLnlTSM3YVFji88VNoC2Nu3Ptlo5V5oI--6FN-WLYI_fMENz8DR30qD_gvoKWCFuGju0IUrKEBuHi1FZYlg4rPF7RIgWCx42vpV3FTUrLzQqvmtP2q9ZxyJin4g7I6pa74Nx5A2T7acEI' },
+        { id: 'M2', title: 'Interstellar', year: '2014', genre: 'Sci-Fi', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrA4iL3M9jUy-oT2FWhCEQAU6Ncz-1DdLKBn7acKoVXMGSsqzVtD1E26lcEHuRc9m8EMvYWKSPqZqKahtaY0WtI72hEqAmF739TR7IxBj6JEubC7FFyLjYb0-sJtofgPJ2eKSNyPir-LEvZQMsB4oMN-Bl0XQ5HxdMNJt5tptfEf9RxWxJ0012ddQYIbMTofTMvgyrn7lE8_U9j0mSHJwUAD4z44AysLyLSvagB3aupPM-0KpK0OZGyyg1ggISY' },
+        { id: 'M3', title: 'The Matrix', year: '1999', genre: 'Action', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrBL7PzolMQbfahOAe2pG8WYYqOg5zo9EcFEp0xKP4rQVrXKgvH_cLiKotgRUn0MK_JVW1TWxwMmc8P7gmMLuMXxzonSh_LHzHl8mW5np0abq1HsF5DhyOJxjp3Tb1pGlo9idHeQrWEqEJyAfVDrkq40ro7zt2v_5u-soqUOyK2UySwK7ea52Obhhll36CI2VvEd7OhGSMF4sjBiEw71rlc_o8JBNz26DoHzFP81wULp1TDnjGjJXg' },
+        { id: 'M4', title: 'Parasite', year: '2019', genre: 'Thriller', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDfXnd6MR2amh7QBJRoltP3OLvRE5M6Cm5maHnZnOorLJPgAYZYvUELjx1xYvwAiqM1Hd6xAT2vvISh4ZSs020snqeiffiFSxhtX0dViUEOVHkLS09VEnhuJAGZPm2aic36kxcNCVUW0yaV-m4qHLm1cPFWBTaA3_vqcO3HnXqHvgRnnvXyh960EO0hN2IuON6kkCn4tLLVu5yNzsnlmmR1Uc81FgforiBXS-1MmZxZ4mkYhuVDU5hwkQ' },
+        { id: 'M5', title: 'The Dark Knight', year: '2008', genre: 'Crime', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCiSZIWInVjxweBoBUeRCNeIMoQM7HOahVXDvpWwvQudKCkuRBBkRjs1493WmvokzyJBQQbTyceZ6llQ7N4_KvrrROq-bEZkNxnD4RDi36_WEAvw-LuIfEgm27VLi08G9rYIusT0dzWHHE4xd1wzExhlBnzhJXYhtcZfH7lI1ZLUCFt0i8u_j-pXcEWuxt5miQQLeinUG9vFu1Bp1FRx1Wy6l64OUioCD9LrcGhMeLvQ6rdW44jlVHsInAb' },
+        { id: 'M6', title: 'Whiplash', year: '2014', genre: 'Drama', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrBl8uHfZuLpNyucqATF-7jSAfCZxos2hV5liK4mWMAtGsCTHEw5KWzhph9HcrjbPH8NaVGXD6Amqcwhg7-1VCuQvlITBRYKCUZmVFR_fGpBNQ2WCH5YGl3yGQGiMsH0myc6ibgH_nQ5pzdCFq5cGL-YnrBfH03_Bm6dkbddBFfJ66MxbAVdZyxvyNseJEBBNMj-wjAiLgLe5eQ3A7GEtUdIXH4Ubz179OULiaxJsZEInmRU6fXudxHjVQ' }
+      ];
+
+      const USERS = {
+        U01: { id: 'U01', name: 'Aarav Patel', favs: ['M1', 'M2', 'M3', 'M4'] },
+        U02: { id: 'U02', name: 'Priya Sharma', favs: ['M1', 'M2', 'M3', 'M5'] },
+        U03: { id: 'U03', name: 'Rohan Verma', favs: ['M1', 'M4', 'M6'] },
+        U04: { id: 'U04', name: 'Sneha Nair', favs: ['M2', 'M5', 'M6'] },
+        U05: { id: 'U05', name: 'Kabir Mehta', favs: ['M3', 'M4', 'M5'] },
+        U06: { id: 'U06', name: 'Ananya Rao', favs: ['M5', 'M6'] }
+      };
+
+      let activeUserId = 'U01';
+
+      function getMovie(id) {
+        return MOVIES.find(function (m) { return m.id === id; });
+      }
+
+      function computeEdges(userId) {
+        const activeFavs = USERS[userId].favs;
+        const peers = Object.values(USERS).filter(function (u) { return u.id !== userId; });
+        const edges = [];
+
+        peers.forEach(function (peer) {
+          const shared = activeFavs.filter(function (mId) { return peer.favs.indexOf(mId) !== -1; });
+          const unionCount = new Set(activeFavs.concat(peer.favs)).size;
+          const weight = unionCount > 0 ? shared.length / unionCount : 0;
+          if (shared.length > 0) {
+            edges.push({
+              peer: peer,
+              sharedIds: shared,
+              sharedTitles: shared.map(function (id) { return getMovie(id).title; }),
+              weight: weight
+            });
+          }
+        });
+
+        edges.sort(function (a, b) { return b.weight - a.weight; });
+        return edges;
+      }
+
+      function computeRecommendations(userId, edges) {
+        const activeFavs = USERS[userId].favs;
+        const scores = {};
+
+        edges.forEach(function (edge) {
+          edge.peer.favs.forEach(function (mId) {
+            if (activeFavs.indexOf(mId) === -1) {
+              if (!scores[mId]) {
+                scores[mId] = { movie: getMovie(mId), score: 0, peers: [] };
+              }
+              scores[mId].score += edge.weight;
+              scores[mId].peers.push(edge.peer.name.split(' ')[0] + ' (' + edge.weight.toFixed(2) + ')');
+            }
+          });
+        });
+
+        return Object.values(scores).sort(function (a, b) { return b.score - a.score; });
+      }
+
+      function renderMovies() {
+        const grid = document.getElementById('movies-grid');
+        const activeFavs = USERS[activeUserId].favs;
+        grid.innerHTML = '';
+
+        MOVIES.forEach(function (movie) {
+          const isFav = activeFavs.indexOf(movie.id) !== -1;
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'bg-surface-container-low border ' + (isFav ? 'border-primary' : 'border-outline-variant') + ' rounded-md p-3 flex items-center justify-between gap-3';
+
+          card.innerHTML =
+            '<div class="flex items-center gap-3 min-w-0">' +
+              '<img src="' + movie.poster + '" alt="' + movie.title + ' poster" class="w-12 h-16 object-cover rounded-sm border border-outline-variant shrink-0">' +
+              '<div class="flex flex-col min-w-0">' +
+                '<h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">' + movie.title + '</h3>' +
+                '<p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">' + movie.genre + ' · ' + movie.year + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" data-movie-id="' + movie.id + '" class="fav-toggle shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded border transition-colors duration-state-change ' +
+              (isFav
+                ? 'bg-primary text-on-primary border-primary'
+                : 'bg-surface-container-high text-on-surface-variant border-outline-variant hover:border-secondary hover:text-secondary') + '">' +
+              '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">' + (isFav ? 'check' : 'add') + '</span>' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + (isFav ? 'Liked' : 'Add') + '</span>' +
+            '</button>';
+
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('.fav-toggle').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const mId = btn.getAttribute('data-movie-id');
+            const favs = USERS[activeUserId].favs;
+            const idx = favs.indexOf(mId);
+            if (idx === -1) {
+              favs.push(mId);
+            } else {
+              favs.splice(idx, 1);
+            }
+            renderAll();
+          });
+        });
+      }
+
+      function renderSimilarityTable(edges) {
+        const tbody = document.getElementById('similarity-tbody');
+        tbody.innerHTML = '';
+
+        if (edges.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-4 text-center text-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">No shared movies with peers yet. Select favourite movies above.</span></td></tr>';
+          return;
+        }
+
+        edges.forEach(function (edge) {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-container transition-colors duration-state-change';
+          tr.innerHTML =
+            '<td class="px-4 py-3 text-on-surface">' +
+              '<span data-design-text-token="body-md" class="font-body text-body-md">' + edge.peer.name + ' (' + edge.peer.id + ')</span>' +
+            '</td>' +
+            '<td class="px-4 py-3 text-on-surface-variant">' +
+              '<span data-design-text-token="body-sm" class="font-body text-body-sm">' + edge.sharedTitles.join(', ') + '</span>' +
+            '</td>' +
+            '<td class="px-4 py-3 text-right text-secondary tabular-nums">' +
+              '<span data-design-text-token="mono-md" class="font-mono text-mono-md">' + edge.weight.toFixed(2) + '</span>' +
+            '</td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderGraphPreview(edges) {
+        const svg = document.getElementById('ego-graph-svg');
+        const cx = 190;
+        const cy = 115;
+        const positions = [
+          { x: 65, y: 50 },
+          { x: 315, y: 50 },
+          { x: 65, y: 180 },
+          { x: 315, y: 180 },
+          { x: 190, y: 25 }
+        ];
+
+        let svgContent = '';
+
+        edges.slice(0, 5).forEach(function (edge, i) {
+          const pos = positions[i];
+          const midX = Math.round((cx + pos.x) / 2);
+          const midY = Math.round((cy + pos.y) / 2);
+          svgContent +=
+            '<line x1="' + cx + '" y1="' + cy + '" x2="' + pos.x + '" y2="' + pos.y + '" stroke="#4FDBC8" stroke-width="1.5" stroke-opacity="0.7" />' +
+            '<rect x="' + (midX - 18) + '" y="' + (midY - 9) + '" width="36" height="18" rx="4" fill="#131C33" stroke="#2B3654" />' +
+            '<text x="' + midX + '" y="' + (midY + 4) + '" text-anchor="middle" fill="#4FDBC8" font-family="Spline Sans Mono, monospace" font-size="10">' + edge.weight.toFixed(2) + '</text>';
+        });
+
+        edges.slice(0, 5).forEach(function (edge, i) {
+          const pos = positions[i];
+          svgContent +=
+            '<circle cx="' + pos.x + '" cy="' + pos.y + '" r="18" fill="#18223D" stroke="#8C909F" stroke-width="1.5" />' +
+            '<text x="' + pos.x + '" y="' + (pos.y + 4) + '" text-anchor="middle" fill="#F8FAFC" font-family="Spline Sans Mono, monospace" font-size="11">' + edge.peer.id + '</text>';
+        });
+
+        svgContent +=
+          '<circle cx="' + cx + '" cy="' + cy + '" r="22" fill="#3B82F6" stroke="#ADC6FF" stroke-width="2" />' +
+          '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" fill="#FFFFFF" font-family="Spline Sans Mono, monospace" font-size="12" font-weight="600">' + activeUserId + '</text>';
+
+        svg.innerHTML = svgContent;
+
+        const adjCode = document.getElementById('adj-list-code');
+        if (edges.length === 0) {
+          adjCode.textContent = activeUserId + ' -> NULL';
+        } else {
+          adjCode.textContent = activeUserId + ' -> ' + edges.map(function (e) {
+            return '[' + e.peer.id + ': ' + e.weight.toFixed(2) + ']';
+          }).join(' -> ') + ' -> NULL';
+        }
+      }
+
+      function renderRecommendations(recs) {
+        const list = document.getElementById('recommendations-list');
+        list.innerHTML = '';
+
+        if (recs.length === 0) {
+          list.innerHTML =
+            '<div class="bg-surface-container-low border border-outline-variant rounded-md p-4">' +
+              '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">You have already favourited all movies in this sample set.</p>' +
+            '</div>';
+          return;
+        }
+
+        recs.slice(0, 3).forEach(function (item) {
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'bg-surface-container-low border border-outline-variant rounded-md p-3 flex items-center justify-between gap-3';
+
+          card.innerHTML =
+            '<div class="flex items-center gap-3 min-w-0">' +
+              '<img src="' + item.movie.poster + '" alt="' + item.movie.title + ' poster" class="w-10 h-14 object-cover rounded-sm border border-outline-variant shrink-0">' +
+              '<div class="flex flex-col min-w-0 gap-0.5">' +
+                '<h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">' + item.movie.title + '</h3>' +
+                '<p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Via ' + item.peers.slice(0, 2).join(', ') + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 shrink-0">' +
+              '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">' + item.score.toFixed(2) + '</span>' +
+              '<button type="button" data-rec-movie="' + item.movie.id + '" class="rec-add px-2.5 py-1.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm">Add</span>' +
+              '</button>' +
+            '</div>';
+
+          list.appendChild(card);
+        });
+
+        list.querySelectorAll('.rec-add').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const mId = btn.getAttribute('data-rec-movie');
+            if (USERS[activeUserId].favs.indexOf(mId) === -1) {
+              USERS[activeUserId].favs.push(mId);
+              renderAll();
+            }
+          });
+        });
+      }
+
+      function renderMetrics(edges) {
+        document.getElementById('metric-fav-count').textContent = USERS[activeUserId].favs.length + ' Movies';
+        document.getElementById('metric-edge-count').textContent = edges.length + ' Peers';
+
+        if (edges.length > 0) {
+          document.getElementById('metric-top-weight').textContent = edges[0].weight.toFixed(2);
+          document.getElementById('metric-top-peer').textContent = edges[0].peer.name + ' (' + edges[0].peer.id + ') · ' + edges[0].sharedIds.length + ' shared';
+        } else {
+          document.getElementById('metric-top-weight').textContent = '0.00';
+          document.getElementById('metric-top-peer').textContent = 'No shared movies yet';
+        }
+      }
+
+      function renderAll() {
+        const edges = computeEdges(activeUserId);
+        const recs = computeRecommendations(activeUserId, edges);
+        renderMetrics(edges);
+        renderMovies();
+        renderSimilarityTable(edges);
+        renderGraphPreview(edges);
+        renderRecommendations(recs);
+      }
+
+      document.getElementById('user-switcher').addEventListener('change', function (e) {
+        activeUserId = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('recalculate-btn').addEventListener('click', function () {
+        renderAll();
+        const status = document.getElementById('calc-status');
+        status.textContent = 'C engine synced · 0.3ms';
+      });
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+      const sidebar = document.getElementById('sidebar');
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'z-40', 'w-64', 'flex');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        });
+      }
+
+      if (mobileCloseBtn) {
+        mobileCloseBtn.addEventListener('click', function () {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'z-40', 'w-64', 'flex');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
