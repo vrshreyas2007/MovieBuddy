@@ -1,5 +1,7 @@
 import { type ReactNode } from 'react';
-import { cn } from '../../lib/cn';
+import { cn } from 'cn';
+import { Card } from './card';
+import { Badge } from './badge';
 
 export interface StatCardProps {
   label: string;
@@ -13,8 +15,7 @@ export interface StatCardProps {
 }
 
 /**
- * Compact KPI summary card following MovieBuddy's dark surface hierarchy
- * with an icon badge, tabular metric readout, and subtle hover state.
+ * KPI summary card built on shadcn Card & Badge primitives.
  */
 export function StatCard({
   label,
@@ -28,19 +29,19 @@ export function StatCard({
 }: StatCardProps) {
   const accentRing =
     accent === 'secondary'
-      ? 'bg-secondary/10 text-secondary border-secondary/30'
-      : 'bg-primary/20 text-secondary border-primary/50';
+      ? 'bg-secondary/10 text-secondary border-secondary/20'
+      : 'bg-primary/10 text-primary border-primary/20';
 
   const badgeTone =
     accent === 'secondary'
-      ? 'text-secondary bg-secondary/10 border-secondary/25'
-      : 'text-secondary bg-primary/15 border-primary/40';
+      ? 'bg-secondary-container text-on-secondary-container border-secondary/20'
+      : 'bg-accent text-accent-foreground border-primary/20';
 
   return (
-    <article
+    <Card
       className={cn(
-        'group h-full bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-3',
-        'transition-colors duration-150 hover:border-primary/40 hover:bg-surface-container',
+        'h-full gap-3 rounded-xl border-outline-variant bg-card p-gutter-md shadow-xs',
+        'transition-all duration-150 hover:border-primary/35 hover:shadow-sm justify-between',
         className
       )}
     >
@@ -49,7 +50,7 @@ export function StatCard({
           {icon && (
             <span
               className={cn(
-                'inline-flex items-center justify-center w-7 h-7 rounded-md border shrink-0',
+                'inline-flex items-center justify-center w-7 h-7 rounded-lg border shrink-0',
                 accentRing
               )}
               aria-hidden="true"
@@ -62,14 +63,12 @@ export function StatCard({
           </h2>
         </div>
         {badge !== undefined && (
-          <span
-            className={cn(
-              'font-mono text-mono-sm px-2 py-0.5 rounded border shrink-0',
-              badgeTone
-            )}
+          <Badge
+            variant="outline"
+            className={cn('font-mono text-mono-sm rounded-md px-2 py-0.5 shrink-0', badgeTone)}
           >
             {badge}
-          </span>
+          </Badge>
         )}
       </header>
 
@@ -86,7 +85,7 @@ export function StatCard({
           {subtitle}
         </p>
       </div>
-    </article>
+    </Card>
   );
 }
 

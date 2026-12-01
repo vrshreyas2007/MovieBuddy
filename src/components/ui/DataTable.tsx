@@ -1,5 +1,13 @@
 import { type ReactNode } from 'react';
-import { cn } from '../../lib/cn';
+import { cn } from 'cn';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from './table';
 
 export interface DataTableColumn<T> {
   key: string;
@@ -21,8 +29,7 @@ export interface DataTableProps<T> {
 }
 
 /**
- * Dense dark-themed data table wrapper with consistent borders,
- * sticky-style header contrast, row highlight states, and empty fallback.
+ * Data table built on official shadcn Table primitives with light surface styling.
  */
 export function DataTable<T>({
   columns,
@@ -36,71 +43,70 @@ export function DataTable<T>({
   return (
     <div
       className={cn(
-        'w-full overflow-x-auto bg-surface-container-low border border-outline-variant rounded-lg shadow-sm',
+        'w-full overflow-hidden bg-card border border-outline-variant rounded-xl shadow-xs',
         className
       )}
     >
-      <table className={cn('w-full text-left border-collapse', minWidthClassName)}>
-        <thead className="bg-surface-container border-b border-outline-variant">
-          <tr>
+      <Table className={minWidthClassName}>
+        <TableHeader className="bg-surface-container border-b border-outline-variant">
+          <TableRow className="hover:bg-transparent border-outline-variant">
             {columns.map((col) => (
-              <th
+              <TableHead
                 key={col.key}
-                scope="col"
                 className={cn(
-                  'px-4 py-3 text-on-surface-variant',
+                  'h-auto px-4 py-3 text-outline',
                   col.align === 'right' && 'text-right',
                   col.headerClassName
                 )}
               >
-                <span className="font-label text-label-sm uppercase tracking-wider text-outline">
+                <span className="font-label text-label-sm uppercase tracking-wider">
                   {col.header}
                 </span>
-              </th>
+              </TableHead>
             ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-outline-variant/80">
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {data.length === 0 ? (
-            <tr>
-              <td
+            <TableRow className="hover:bg-transparent">
+              <TableCell
                 colSpan={columns.length}
-                className="px-4 py-6 text-center text-on-surface-variant font-body text-body-md"
+                className="px-4 py-6 text-center whitespace-normal text-on-surface-variant font-body text-body-md"
               >
                 {emptyMessage}
-              </td>
-            </tr>
+              </TableCell>
+            </TableRow>
           ) : (
             data.map((row, index) => {
               const highlighted = isRowHighlighted?.(row, index) ?? false;
               return (
-                <tr
+                <TableRow
                   key={getRowKey(row, index)}
                   className={cn(
-                    'transition-colors duration-150',
+                    'border-outline-variant transition-colors duration-150',
                     highlighted
-                      ? 'bg-surface-container-high/70'
-                      : 'hover:bg-surface-container/70'
+                      ? 'bg-accent/70 hover:bg-accent'
+                      : 'hover:bg-surface-container/60'
                   )}
                 >
                   {columns.map((col) => (
-                    <td
+                    <TableCell
                       key={col.key}
                       className={cn(
-                        'px-4 py-3',
+                        'px-4 py-3 whitespace-normal',
                         col.align === 'right' && 'text-right',
                         col.cellClassName
                       )}
                     >
                       {col.render(row, index)}
-                    </td>
+                    </TableCell>
                   ))}
-                </tr>
+                </TableRow>
               );
             })
           )}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </div>
   );
 }

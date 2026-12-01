@@ -6,6 +6,10 @@ import { PageHeader } from '../components/PageHeader';
 import { MoviePoster } from '../components/MoviePoster';
 import { StatCard } from '../components/ui/StatCard';
 import { DataTable, type DataTableColumn } from '../components/ui/DataTable';
+import { Card } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
 
 export function CommunityPage() {
   const { users, activeUserId, activeUser } = useMovieBuddy();
@@ -81,13 +85,13 @@ export function CommunityPage() {
           const pct = Math.round((item.weight / maxWeight) * 100);
           return (
             <div className="flex items-center gap-3">
-              <div className="flex-1 h-2 rounded-full bg-surface-container-highest overflow-hidden">
+              <div className="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
                 <div
                   className="h-full rounded-full bg-secondary transition-all duration-150"
                   style={{ width: `${pct}%` }}
                 />
               </div>
-              <span className="font-mono text-mono-md text-secondary tabular-nums w-8 text-right">
+              <span className="font-mono text-mono-md text-secondary font-semibold tabular-nums w-8 text-right">
                 {item.weight}
               </span>
             </div>
@@ -102,19 +106,21 @@ export function CommunityPage() {
         render: (item) => {
           const isInspected = inspectedEntry?.peer.id === item.peer.id;
           return (
-            <button
+            <Button
               type="button"
+              size="sm"
+              variant={isInspected ? 'default' : 'outline'}
               onClick={() => setInspectedPeerId(item.peer.id)}
-              className={`px-3 py-1.5 rounded-md border transition-colors duration-150 whitespace-nowrap cursor-pointer ${
+              className={
                 isInspected
-                  ? 'bg-primary text-on-primary border-primary'
-                  : 'bg-surface-container-high text-on-surface border-outline-variant hover:border-secondary'
-              }`}
+                  ? 'bg-primary text-on-primary hover:bg-primary-container whitespace-nowrap cursor-pointer'
+                  : 'bg-white border-outline-variant text-on-surface hover:border-primary/50 hover:text-primary whitespace-nowrap cursor-pointer'
+              }
             >
               <span className="font-label text-label-sm">
                 {isInspected ? 'Viewing' : 'Inspect'}
               </span>
-            </button>
+            </Button>
           );
         },
       },
@@ -186,13 +192,13 @@ export function CommunityPage() {
                 className="w-4 h-4 text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
-              <input
+              <Input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter peer by name or ID..."
                 aria-label="Filter peer by name or ID"
-                className="w-full pl-9 pr-3 py-1.5 rounded-md bg-surface-container border border-outline-variant text-on-surface placeholder-outline text-body-md font-body focus:border-primary focus:outline-none transition-colors duration-150"
+                className="pl-9 bg-white border-outline-variant text-on-surface placeholder:text-outline"
               />
             </div>
           </div>
@@ -209,9 +215,9 @@ export function CommunityPage() {
 
         {/* Inspected Peer Overlap & Adjacency Detail */}
         {inspectedEntry && (
-          <section
+          <Card
             aria-label="Inspected peer details"
-            className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md"
+            className="bg-card border-outline-variant rounded-xl p-gutter-md gap-gutter-md shadow-xs"
           >
             <div className="flex flex-wrap items-center justify-between gap-gutter-sm pb-3 border-b border-outline-variant">
               <div className="flex flex-col gap-0.5">
@@ -223,9 +229,12 @@ export function CommunityPage() {
                   {inspectedEntry.weight}
                 </p>
               </div>
-              <span className="font-mono text-mono-sm px-2.5 py-1 rounded-md bg-secondary/10 border border-secondary/25 text-secondary">
+              <Badge
+                variant="outline"
+                className="font-mono text-mono-sm px-2.5 py-1 rounded-md bg-secondary-container border-secondary/20 text-on-secondary-container"
+              >
                 Edge: {activeUserId} ↔ {inspectedEntry.peer.id} ({inspectedEntry.weight})
-              </span>
+              </Badge>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-sm">
@@ -236,9 +245,9 @@ export function CommunityPage() {
                 return (
                   <div
                     key={mId}
-                    className={`bg-surface-container border ${
-                      isShared ? 'border-secondary/60' : 'border-outline-variant'
-                    } rounded-md p-2.5 flex items-center justify-between gap-3`}
+                    className={`bg-surface-container/60 border ${
+                      isShared ? 'border-secondary/45 bg-secondary-container/35' : 'border-outline-variant'
+                    } rounded-lg p-2.5 flex items-center justify-between gap-3`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <MoviePoster
@@ -255,20 +264,21 @@ export function CommunityPage() {
                         </span>
                       </div>
                     </div>
-                    <span
-                      className={`font-label text-label-sm px-2 py-0.5 rounded shrink-0 ${
+                    <Badge
+                      variant="outline"
+                      className={`font-label text-label-sm px-2 py-0.5 rounded-md shrink-0 ${
                         isShared
-                          ? 'bg-secondary-container text-on-secondary-container'
-                          : 'bg-surface-container-high text-on-surface-variant border border-outline-variant'
+                          ? 'bg-secondary-container border-secondary/25 text-on-secondary-container'
+                          : 'bg-white border-outline-variant text-on-surface-variant'
                       }`}
                     >
                       {isShared ? 'Shared' : 'Unique'}
-                    </span>
+                    </Badge>
                   </div>
                 );
               })}
             </div>
-          </section>
+          </Card>
         )}
       </main>
     </>

@@ -10,10 +10,11 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { cn } from 'cn';
 import { PageId } from '../data/movieData';
 import { useMovieBuddy } from '../context/MovieBuddyContext';
 import { Select } from './ui/Select';
-import { cn } from '../lib/cn';
+import { Badge } from './ui/badge';
 
 interface SidebarProps {
   mobileOpen: boolean;
@@ -48,7 +49,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-30 bg-slate-900/35 backdrop-blur-xs lg:hidden"
           onClick={onCloseMobile}
           aria-hidden="true"
         />
@@ -60,7 +61,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
           mobileOpen
             ? 'fixed inset-y-0 left-0 z-40 w-64 flex'
             : 'hidden lg:flex lg:w-64 lg:shrink-0',
-          'flex-col justify-between min-h-screen bg-surface-container-low border-r border-outline-variant p-gutter-md'
+          'flex-col justify-between min-h-screen bg-card border-r border-outline-variant p-gutter-md'
         )}
       >
         <div className="flex flex-col gap-gutter-lg">
@@ -71,7 +72,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
               onClick={() => handleNavClick('dashboard')}
               className="flex items-center gap-2.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded cursor-pointer"
             >
-              <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-secondary/15 border border-secondary/35 text-secondary shrink-0">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 border border-primary/25 text-primary shrink-0">
                 <Network className="w-4 h-4" aria-hidden={true} />
               </span>
               <div className="flex flex-col">
@@ -105,10 +106,10 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                   onClick={() => handleNavClick(item.id)}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    'relative w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-md transition-colors duration-150 whitespace-nowrap cursor-pointer',
+                    'relative w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer',
                     isActive
-                      ? 'text-secondary'
-                      : 'text-on-surface-variant hover:bg-surface-container/70 hover:text-on-surface'
+                      ? 'text-primary font-medium'
+                      : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
                   )}
                 >
                   {isActive && (
@@ -116,13 +117,13 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                       <motion.span
                         layoutId="sidebar-active-bg"
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        className="absolute inset-0 rounded-md bg-surface-container-high border border-outline-variant"
+                        className="absolute inset-0 rounded-lg bg-accent border border-primary/20"
                         aria-hidden="true"
                       />
                       <motion.span
                         layoutId="sidebar-active-bar"
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-full bg-secondary"
+                        className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-full bg-primary"
                         aria-hidden="true"
                       />
                     </>
@@ -130,7 +131,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                   <Icon
                     className={cn(
                       'relative z-10 w-4 h-4 shrink-0',
-                      isActive ? 'text-secondary' : 'text-on-surface-variant'
+                      isActive ? 'text-primary' : 'text-on-surface-variant'
                     )}
                     aria-hidden={true}
                   />
@@ -159,23 +160,24 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
             />
           </div>
 
-          <div className="flex items-center justify-between px-2.5 py-2 rounded-md bg-surface-container border border-outline-variant">
+          <div className="flex items-center justify-between px-2.5 py-2 rounded-lg bg-surface-container border border-outline-variant">
             <div className="flex items-center gap-2 min-w-0">
               <span
                 role="status"
                 aria-label="C backend connected"
-                className="inline-block h-2 w-2 rounded-full bg-secondary shrink-0"
+                className="inline-block h-2 w-2 rounded-full bg-teal-600 shrink-0"
               />
               <span className="font-mono text-mono-sm text-on-surface-variant truncate">
                 graph_engine.c
               </span>
             </div>
-            <span
+            <Badge
+              variant="outline"
               role="status"
-              className="inline-flex items-center justify-center px-2 py-0.5 rounded bg-secondary-container/80 border border-secondary/30 text-on-secondary-container shrink-0"
+              className="rounded-md bg-secondary-container border-secondary/25 text-on-secondary-container font-label text-label-sm shrink-0"
             >
-              <span className="font-label text-label-sm">GCC</span>
-            </span>
+              GCC
+            </Badge>
           </div>
         </div>
       </aside>

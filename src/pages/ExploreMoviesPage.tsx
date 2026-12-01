@@ -5,6 +5,10 @@ import { useMovieBuddy } from '../context/MovieBuddyContext';
 import { PageHeader } from '../components/PageHeader';
 import { MoviePoster } from '../components/MoviePoster';
 import { SegmentedControl, type SegmentedOption } from '../components/ui/SegmentedControl';
+import { Card } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
 
 const GENRES = ['All', 'Sci-Fi', 'Thriller', 'Drama', 'Action', 'Crime'] as const;
 
@@ -36,10 +40,7 @@ export function ExploreMoviesPage() {
 
       <main className="flex-1 p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
         {/* Filter & Search Bar */}
-        <section
-          aria-label="Catalog filters"
-          className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md"
-        >
+        <Card className="bg-card border-outline-variant rounded-xl p-gutter-md shadow-xs flex-col md:flex-row md:items-center justify-between gap-gutter-md">
           <SegmentedControl
             label="Filter movies by genre"
             options={GENRE_OPTIONS}
@@ -53,26 +54,27 @@ export function ExploreMoviesPage() {
                 className="w-4 h-4 text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
-              <input
+              <Input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search title..."
                 aria-label="Search movies by title"
-                className="w-full pl-9 pr-3 py-1.5 rounded-md bg-surface-container border border-outline-variant text-on-surface placeholder-outline text-body-md font-body focus:border-primary focus:outline-none transition-colors duration-150"
+                className="pl-9 bg-white border-outline-variant text-on-surface placeholder:text-outline"
               />
             </div>
             <div className="flex items-center gap-gutter-xs shrink-0">
               <span className="font-body text-body-sm text-on-surface-variant">Selected:</span>
-              <span
+              <Badge
+                variant="outline"
                 role="status"
-                className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md bg-secondary/10 text-secondary border border-secondary/25 tabular-nums font-mono text-mono-sm"
+                className="rounded-md bg-accent text-accent-foreground border-primary/20 tabular-nums font-mono text-mono-sm"
               >
                 {activeUser.favs.length}
-              </span>
+              </Badge>
             </div>
           </div>
-        </section>
+        </Card>
 
         {/* Movie Poster Catalog Grid */}
         <section
@@ -80,39 +82,41 @@ export function ExploreMoviesPage() {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter-md items-stretch"
         >
           {filteredMovies.length === 0 ? (
-            <div className="col-span-full bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
+            <Card className="col-span-full bg-card border-outline-variant rounded-xl p-gutter-lg text-center items-center gap-gutter-sm shadow-xs">
               <p className="font-body text-body-md text-on-surface-variant">
                 No sample movies match your current filter.
               </p>
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="sm"
                 onClick={() => {
                   setActiveGenre('All');
                   setSearchQuery('');
                 }}
-                className="px-3 py-1.5 rounded-md bg-surface-container-high text-secondary border border-outline-variant hover:border-secondary font-label text-label-sm cursor-pointer"
+                className="bg-white border-outline-variant text-primary hover:border-primary/50 cursor-pointer"
               >
                 Clear Filters
-              </button>
-            </div>
+              </Button>
+            </Card>
           ) : (
             filteredMovies.map((movie) => {
               const isFav = activeUser.favs.includes(movie.id);
               const peerLikes = countPeerLikes(users, activeUserId, movie.id);
 
               return (
-                <article
+                <Card
                   key={movie.id}
-                  className={`h-full bg-surface-container-low border ${
+                  className={`h-full rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-md shadow-xs transition-all duration-150 ${
                     isFav
-                      ? 'border-primary/70 bg-surface-container/50'
-                      : 'border-outline-variant hover:border-primary/40'
-                  } rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-150`}
+                      ? 'border-primary/55 bg-accent/35'
+                      : 'border-outline-variant bg-card hover:border-primary/35 hover:shadow-sm'
+                  }`}
                 >
                   <div className="flex flex-col gap-gutter-sm">
                     <MoviePoster
                       movie={movie}
-                      className="w-full aspect-[2/3] object-cover rounded-md border border-outline-variant"
+                      className="w-full aspect-[2/3] object-cover rounded-lg border border-outline-variant"
                     />
                     <header className="flex items-start justify-between gap-2">
                       <div className="flex flex-col gap-0.5 min-w-0">
@@ -123,25 +127,30 @@ export function ExploreMoviesPage() {
                           {movie.genre} · {movie.year}
                         </p>
                       </div>
-                      <span className="font-mono text-mono-sm text-outline shrink-0 px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant">
+                      <Badge
+                        variant="outline"
+                        className="font-mono text-mono-sm text-outline shrink-0 rounded-md bg-surface-container border-outline-variant"
+                      >
                         {movie.id}
-                      </span>
+                      </Badge>
                     </header>
                   </div>
 
                   <footer className="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
-                    <span className="font-body text-body-sm text-secondary tabular-nums">
+                    <span className="font-body text-body-sm text-secondary font-medium tabular-nums">
                       {peerLikes} peer {peerLikes === 1 ? 'like' : 'likes'}
                     </span>
-                    <button
+                    <Button
                       type="button"
+                      size="sm"
+                      variant={isFav ? 'default' : 'outline'}
                       onClick={() => toggleMovieFavourite(movie.id)}
                       aria-pressed={isFav}
-                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-md border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={
                         isFav
-                          ? 'bg-primary text-on-primary border-primary'
-                          : 'bg-surface-container-high text-on-surface border-outline-variant hover:border-secondary hover:text-secondary'
-                      }`}
+                          ? 'bg-primary text-on-primary hover:bg-primary-container shrink-0 cursor-pointer'
+                          : 'bg-white border-outline-variant text-on-surface hover:border-primary/50 hover:text-primary shrink-0 cursor-pointer'
+                      }
                     >
                       {isFav ? (
                         <Check className="w-3.5 h-3.5" aria-hidden="true" />
@@ -151,9 +160,9 @@ export function ExploreMoviesPage() {
                       <span className="font-label text-label-sm">
                         {isFav ? 'Liked' : 'Add'}
                       </span>
-                    </button>
+                    </Button>
                   </footer>
-                </article>
+                </Card>
               );
             })
           )}

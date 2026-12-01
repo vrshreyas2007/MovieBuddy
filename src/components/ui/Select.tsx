@@ -1,10 +1,5 @@
-/**
- * Select
- * Adapted from 21st.dev (mayurrawte/select, id: 45500) with controlled value support
- * and MovieBuddy dark theme tokens.
- */
 import { useState, useRef, useEffect, useCallback, type KeyboardEvent } from 'react';
-import { cn } from '../../lib/cn';
+import { cn } from 'cn';
 
 export interface SelectOption {
   value: string;
@@ -178,9 +173,9 @@ export function Select({
         onClick={() => (select.isOpen ? select.setIsOpen(false) : select.openMenu())}
         onKeyDown={(e) => select.handleKeyDown(e, (val) => onChange?.(val))}
         className={cn(
-          'w-full flex items-center justify-between gap-2 rounded bg-surface-container border border-outline-variant',
+          'w-full flex items-center justify-between gap-2 rounded-md bg-white border border-outline-variant shadow-xs',
           'text-on-surface text-body-sm font-body px-2.5 py-1.5 text-left cursor-pointer',
-          'hover:border-secondary focus-visible:border-primary focus-visible:outline-none transition-colors duration-state-change'
+          'hover:border-primary/50 focus-visible:border-primary focus-visible:outline-none transition-colors duration-150'
         )}
       >
         <span className={cn('truncate', !selectedLabel && 'text-outline')}>
@@ -188,7 +183,7 @@ export function Select({
         </span>
         <svg
           className={cn(
-            'h-4 w-4 text-on-surface-variant shrink-0 transition-transform duration-state-change',
+            'h-4 w-4 text-on-surface-variant shrink-0 transition-transform duration-150',
             select.isOpen && 'rotate-180'
           )}
           xmlns="http://www.w3.org/2000/svg"
@@ -207,7 +202,7 @@ export function Select({
       {select.isOpen && (
         <div
           className={cn(
-            'absolute left-0 right-0 z-50 rounded-md bg-surface-container-high border border-outline-variant shadow-lg py-1',
+            'absolute left-0 right-0 z-50 rounded-lg bg-white border border-outline-variant shadow-md py-1',
             placement === 'top' ? 'bottom-full mb-1' : 'top-full mt-1'
           )}
         >
@@ -233,10 +228,10 @@ export function Select({
                     }
                   }}
                   className={cn(
-                    'relative flex items-center justify-between gap-2 px-2.5 py-1.5 text-body-sm font-body cursor-pointer transition-colors duration-state-change',
-                    isHighlighted && 'bg-surface-container-highest text-on-surface',
+                    'relative flex items-center justify-between gap-2 px-2.5 py-1.5 text-body-sm font-body cursor-pointer transition-colors duration-150',
+                    isHighlighted && 'bg-surface-container text-on-surface',
                     isSelected
-                      ? 'text-secondary font-semibold'
+                      ? 'text-primary font-semibold'
                       : 'text-on-surface-variant',
                     option.disabled && 'opacity-40 pointer-events-none'
                   )}
@@ -244,7 +239,7 @@ export function Select({
                   <span className="truncate">{option.label}</span>
                   {isSelected && (
                     <svg
-                      className="h-3.5 w-3.5 text-secondary shrink-0"
+                      className="h-3.5 w-3.5 text-primary shrink-0"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24"
                       fill="none"

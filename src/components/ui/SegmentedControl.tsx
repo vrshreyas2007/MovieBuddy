@@ -1,8 +1,3 @@
-/**
- * SegmentedControl
- * Adapted from 21st.dev (klyv-ui/segmented-control, id: 43308) with a gliding
- * Motion active pill (inspired by 21st.dev id: 26923) styled for MovieBuddy.
- */
 import {
   useId,
   useRef,
@@ -11,7 +6,7 @@ import {
   type ReactNode,
 } from 'react';
 import { motion } from 'motion/react';
-import { cn } from '../../lib/cn';
+import { cn } from 'cn';
 
 export type IconComponent = ComponentType<{
   size?: number | string;
@@ -96,7 +91,7 @@ export function SegmentedControl<T extends string = string>({
           : 'flex-wrap items-center gap-1',
         !bare &&
           orientation === 'horizontal' &&
-          'rounded-full bg-surface-container-lowest border border-outline-variant p-1',
+          'rounded-full bg-surface-container border border-outline-variant p-1',
         fullWidth && 'flex w-full',
         className
       )}
@@ -134,7 +129,7 @@ export function SegmentedControl<T extends string = string>({
               <motion.span
                 layoutId={`segmented-pill-${groupId}`}
                 transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                className="absolute inset-0 rounded-full bg-primary shadow-sm"
+                className="absolute inset-0 rounded-full bg-primary shadow-xs"
                 aria-hidden="true"
               />
             )}

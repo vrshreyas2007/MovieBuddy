@@ -35,9 +35,9 @@ function MovieBuddyWorkspace() {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-surface text-on-surface font-body antialiased">
       {/* Mobile Top Bar */}
-      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-surface-container-low/95 backdrop-blur-md border-b border-outline-variant">
+      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-white/95 backdrop-blur-md border-b border-outline-variant">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-secondary/15 border border-secondary/35 text-secondary">
+          <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-primary/10 border border-primary/25 text-primary">
             <Network className="w-4 h-4" aria-hidden="true" />
           </span>
           <span className="font-title text-title-md text-on-surface">MovieBuddy</span>
@@ -48,7 +48,7 @@ function MovieBuddyWorkspace() {
           aria-label="Toggle navigation"
           aria-expanded={mobileMenuOpen}
           onClick={() => setMobileMenuOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container border border-outline-variant text-on-surface cursor-pointer"
+          className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-white border border-outline-variant text-on-surface shadow-xs cursor-pointer"
         >
           <Menu className="w-4 h-4" aria-hidden="true" />
         </button>

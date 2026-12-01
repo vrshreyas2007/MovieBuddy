@@ -5,6 +5,9 @@ import { PageHeader } from '../components/PageHeader';
 import { MoviePoster } from '../components/MoviePoster';
 import { StatCard } from '../components/ui/StatCard';
 import { DataTable, type DataTableColumn } from '../components/ui/DataTable';
+import { Card } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { Button } from '../components/ui/button';
 
 const SCORE_COLUMNS: DataTableColumn<RecommendationItem>[] = [
   {
@@ -32,11 +35,14 @@ const SCORE_COLUMNS: DataTableColumn<RecommendationItem>[] = [
     header: 'Total Score',
     align: 'right',
     headerClassName: 'w-32',
-    cellClassName: 'text-secondary tabular-nums font-mono text-mono-md',
+    cellClassName: 'tabular-nums font-mono text-mono-md',
     render: (item) => (
-      <span className="inline-flex items-center px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25 text-secondary">
+      <Badge
+        variant="outline"
+        className="rounded-md bg-secondary-container border-secondary/20 text-on-secondary-container font-mono text-mono-md"
+      >
         {item.totalScore}
-      </span>
+      </Badge>
     ),
   },
 ];
@@ -106,35 +112,41 @@ export function RecommendationsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
             {recommendations.length === 0 ? (
-              <div className="col-span-full bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg">
+              <Card className="col-span-full bg-card border-outline-variant rounded-xl p-gutter-lg shadow-xs">
                 <p className="font-body text-body-md text-on-surface-variant">
                   You have already favourited all movies recommended by your connected peers.
                 </p>
-              </div>
+              </Card>
             ) : (
               recommendations.map((item, idx) => {
                 const peerLabels = item.contributors
                   .map((c) => `${c.name.split(' ')[0]} (${c.weight})`)
                   .join(', ');
                 return (
-                  <article
+                  <Card
                     key={item.movie.id}
-                    className="h-full bg-surface-container-low border border-outline-variant hover:border-primary/40 rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-150"
+                    className="h-full bg-card border-outline-variant hover:border-primary/35 hover:shadow-sm rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-md shadow-xs transition-all duration-150"
                   >
                     <div className="flex items-start gap-gutter-md">
                       <MoviePoster
                         movie={item.movie}
                         compact
-                        className="w-20 h-28 object-cover rounded-md border border-outline-variant shrink-0"
+                        className="w-20 h-28 object-cover rounded-lg border border-outline-variant shrink-0"
                       />
                       <div className="flex flex-col gap-1.5 min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-mono-sm text-secondary px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25">
+                          <Badge
+                            variant="outline"
+                            className="font-mono text-mono-sm rounded-md bg-accent border-primary/20 text-accent-foreground"
+                          >
                             Rank #{idx + 1}
-                          </span>
-                          <span className="font-mono text-mono-md text-secondary tabular-nums px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25">
+                          </Badge>
+                          <Badge
+                            variant="outline"
+                            className="font-mono text-mono-md tabular-nums rounded-md bg-secondary-container border-secondary/20 text-on-secondary-container"
+                          >
                             Score: {item.totalScore}
-                          </span>
+                          </Badge>
                         </div>
                         <h3 className="font-title text-title-md text-on-surface truncate">
                           {item.movie.title}
@@ -153,16 +165,17 @@ export function RecommendationsPage() {
                         {item.contributors.length} peer{' '}
                         {item.contributors.length === 1 ? 'connection' : 'connections'}
                       </span>
-                      <button
+                      <Button
                         type="button"
+                        size="sm"
                         onClick={() => addMovieFavourite(item.movie.id)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                        className="bg-primary text-on-primary hover:bg-primary-container whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                         <span className="font-label text-label-sm">Add to Favourites</span>
-                      </button>
+                      </Button>
                     </footer>
-                  </article>
+                  </Card>
                 );
               })
             )}

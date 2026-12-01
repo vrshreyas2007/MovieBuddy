@@ -5,6 +5,9 @@ import { PageHeader } from '../components/PageHeader';
 import { MoviePoster } from '../components/MoviePoster';
 import { StatCard } from '../components/ui/StatCard';
 import { DataTable, type DataTableColumn } from '../components/ui/DataTable';
+import { Card } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { Button } from '../components/ui/button';
 
 const PREVIEW_POSITIONS = [
   { x: 65, y: 50 },
@@ -36,11 +39,14 @@ const SIMILARITY_COLUMNS: DataTableColumn<PeerEdge>[] = [
     key: 'weight',
     header: 'Weight',
     align: 'right',
-    cellClassName: 'text-secondary tabular-nums font-mono text-mono-md',
+    cellClassName: 'tabular-nums font-mono text-mono-md',
     render: (edge) => (
-      <span className="inline-flex items-center px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25 text-secondary">
+      <Badge
+        variant="outline"
+        className="rounded-md bg-secondary-container border-secondary/20 text-on-secondary-container font-mono text-mono-md"
+      >
         {edge.weight}
-      </span>
+      </Badge>
     ),
   },
 ];
@@ -128,7 +134,7 @@ export function DashboardPage() {
               <div className="flex items-center justify-between gap-gutter-sm">
                 <div className="flex flex-col gap-0.5">
                   <h2 className="font-headline text-headline-md text-on-surface flex items-center gap-2">
-                    <Film className="w-4 h-4 text-secondary" aria-hidden="true" />
+                    <Film className="w-4 h-4 text-primary" aria-hidden="true" />
                     <span>Favourite Movies</span>
                   </h2>
                   <p className="font-body text-body-sm text-on-surface-variant">
@@ -138,7 +144,7 @@ export function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActivePage('explore-movies')}
-                  className="inline-flex items-center gap-1 text-secondary hover:underline shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-primary hover:underline shrink-0 cursor-pointer"
                 >
                   <span className="font-label text-label-sm whitespace-nowrap">View all</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -149,13 +155,13 @@ export function DashboardPage() {
                 {dashboardMovies.map((movie) => {
                   const isFav = activeUser.favs.includes(movie.id);
                   return (
-                    <article
+                    <Card
                       key={movie.id}
-                      className={`bg-surface-container-low border ${
+                      className={`gap-0 rounded-xl p-3 flex-row items-center justify-between shadow-xs transition-colors duration-150 ${
                         isFav
-                          ? 'border-primary/70 bg-surface-container/60'
-                          : 'border-outline-variant hover:border-primary/40 hover:bg-surface-container/50'
-                      } rounded-lg p-3 flex items-center justify-between gap-3 transition-all duration-150`}
+                          ? 'border-primary/50 bg-accent/45'
+                          : 'border-outline-variant bg-card hover:border-primary/35'
+                      }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <MoviePoster
@@ -172,15 +178,17 @@ export function DashboardPage() {
                           </p>
                         </div>
                       </div>
-                      <button
+                      <Button
                         type="button"
+                        size="sm"
+                        variant={isFav ? 'default' : 'outline'}
                         onClick={() => toggleMovieFavourite(movie.id)}
                         aria-pressed={isFav}
-                        className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border transition-colors duration-150 cursor-pointer ${
+                        className={
                           isFav
-                            ? 'bg-primary text-on-primary border-primary'
-                            : 'bg-surface-container-high text-on-surface-variant border-outline-variant hover:border-secondary hover:text-secondary'
-                        }`}
+                            ? 'bg-primary text-on-primary hover:bg-primary-container shrink-0 cursor-pointer'
+                            : 'bg-white border-outline-variant text-on-surface-variant hover:border-primary/50 hover:text-primary shrink-0 cursor-pointer'
+                        }
                       >
                         {isFav ? (
                           <Check className="w-3.5 h-3.5" aria-hidden="true" />
@@ -190,8 +198,8 @@ export function DashboardPage() {
                         <span className="font-label text-label-sm whitespace-nowrap">
                           {isFav ? 'Liked' : 'Add'}
                         </span>
-                      </button>
-                    </article>
+                      </Button>
+                    </Card>
                   );
                 })}
               </div>
@@ -211,7 +219,7 @@ export function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActivePage('community')}
-                  className="inline-flex items-center gap-1 text-secondary hover:underline shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-primary hover:underline shrink-0 cursor-pointer"
                 >
                   <span className="font-label text-label-sm whitespace-nowrap">Community</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -230,7 +238,7 @@ export function DashboardPage() {
           {/* Right Column (5 cols): Graph Visualization Preview + Recommendations */}
           <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
             {/* Weighted Graph Visualization Preview */}
-            <section className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+            <Card className="bg-card border-outline-variant rounded-xl p-gutter-md gap-gutter-md shadow-xs">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex flex-col gap-0.5">
                   <h2 className="font-headline text-headline-md text-on-surface">
@@ -240,18 +248,20 @@ export function DashboardPage() {
                     Undirected weighted ego network
                   </p>
                 </div>
-                <button
+                <Button
                   type="button"
+                  size="sm"
+                  variant="outline"
                   onClick={() => setActivePage('graph-visualization')}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-secondary hover:text-secondary transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="bg-white border-outline-variant text-on-surface hover:border-primary/50 hover:text-primary cursor-pointer shrink-0"
                 >
                   <span className="font-label text-label-sm">Full Graph</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
+                </Button>
               </div>
 
-              {/* Clean SVG Graph Canvas */}
-              <div className="bg-surface-container-lowest border border-outline-variant rounded-md p-2">
+              {/* Clean Light SVG Graph Canvas */}
+              <div className="bg-surface-container border border-outline-variant rounded-lg p-2">
                 <svg
                   viewBox="0 0 380 230"
                   className="w-full h-auto"
@@ -272,7 +282,7 @@ export function DashboardPage() {
                           x2={pos.x}
                           y2={pos.y}
                           stroke="var(--color-secondary)"
-                          strokeWidth={1.5}
+                          strokeWidth={1.75}
                           strokeOpacity={0.75}
                         />
                         <rect
@@ -281,7 +291,7 @@ export function DashboardPage() {
                           width={24}
                           height={18}
                           rx={4}
-                          fill="var(--color-surface-container-low)"
+                          fill="#FFFFFF"
                           stroke="var(--color-outline-variant)"
                         />
                         <text
@@ -291,6 +301,7 @@ export function DashboardPage() {
                           fill="var(--color-secondary)"
                           fontFamily="JetBrains Mono, monospace"
                           fontSize={10}
+                          fontWeight={600}
                         >
                           {edge.weight}
                         </text>
@@ -310,7 +321,7 @@ export function DashboardPage() {
                           cx={pos.x}
                           cy={pos.y}
                           r={18}
-                          fill="var(--color-surface-container)"
+                          fill="#FFFFFF"
                           stroke="var(--color-outline)"
                           strokeWidth={1.5}
                         />
@@ -321,6 +332,7 @@ export function DashboardPage() {
                           fill="var(--color-on-surface)"
                           fontFamily="JetBrains Mono, monospace"
                           fontSize={11}
+                          fontWeight={500}
                         >
                           {edge.peer.id}
                         </text>
@@ -335,13 +347,13 @@ export function DashboardPage() {
                       r={22}
                       fill="var(--color-primary)"
                       stroke="var(--color-tertiary)"
-                      strokeWidth={2}
+                      strokeWidth={3}
                     />
                     <text
                       x={190}
                       y={119}
                       textAnchor="middle"
-                      fill="var(--color-on-primary)"
+                      fill="#FFFFFF"
                       fontFamily="JetBrains Mono, monospace"
                       fontSize={12}
                       fontWeight={600}
@@ -353,15 +365,15 @@ export function DashboardPage() {
               </div>
 
               {/* Adjacency List Readout */}
-              <div className="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col gap-1">
+              <div className="bg-surface-container border border-outline-variant rounded-lg p-3 flex flex-col gap-1">
                 <span className="font-label text-label-sm text-on-surface-variant">
                   C Adjacency List (Linked List)
                 </span>
-                <code className="font-mono text-mono-sm text-secondary break-all">
+                <code className="font-mono text-mono-sm text-secondary font-medium break-all">
                   {adjListText}
                 </code>
               </div>
-            </section>
+            </Card>
 
             {/* Recommended Movies */}
             <section className="flex flex-col gap-gutter-md">
@@ -377,7 +389,7 @@ export function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActivePage('recommendations')}
-                  className="inline-flex items-center gap-1 text-secondary hover:underline shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-primary hover:underline shrink-0 cursor-pointer"
                 >
                   <span className="font-label text-label-sm whitespace-nowrap">See all</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -386,11 +398,11 @@ export function DashboardPage() {
 
               <div className="flex flex-col gap-gutter-sm">
                 {recommendations.length === 0 ? (
-                  <div className="bg-surface-container-low border border-outline-variant rounded-lg p-4">
+                  <Card className="bg-card border-outline-variant rounded-xl p-4 shadow-xs">
                     <p className="font-body text-body-md text-on-surface-variant">
                       You have already favourited all movies in this sample set.
                     </p>
-                  </div>
+                  </Card>
                 ) : (
                   recommendations.slice(0, 3).map((item) => {
                     const viaLabels = item.contributors
@@ -398,9 +410,9 @@ export function DashboardPage() {
                       .map((c) => `${c.name.split(' ')[0]} (${c.weight})`)
                       .join(', ');
                     return (
-                      <article
+                      <Card
                         key={item.movie.id}
-                        className="bg-surface-container-low border border-outline-variant hover:border-primary/40 hover:bg-surface-container/50 rounded-lg p-3 flex items-center justify-between gap-3 transition-colors duration-150"
+                        className="bg-card border-outline-variant hover:border-primary/35 rounded-xl p-3 flex-row items-center justify-between gap-3 shadow-xs transition-colors duration-150"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <MoviePoster
@@ -418,19 +430,24 @@ export function DashboardPage() {
                           </div>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
-                          <span className="font-mono text-mono-sm text-secondary tabular-nums px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25">
+                          <Badge
+                            variant="outline"
+                            className="font-mono text-mono-sm tabular-nums rounded-md bg-secondary-container border-secondary/20 text-on-secondary-container"
+                          >
                             {item.totalScore}
-                          </span>
-                          <button
+                          </Badge>
+                          <Button
                             type="button"
+                            size="sm"
+                            variant="outline"
                             onClick={() => addMovieFavourite(item.movie.id)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-150 cursor-pointer"
+                            className="bg-white border-outline-variant text-on-surface hover:border-primary/50 hover:text-primary cursor-pointer"
                           >
                             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                             <span className="font-label text-label-sm">Add</span>
-                          </button>
+                          </Button>
                         </div>
-                      </article>
+                      </Card>
                     );
                   })
                 )}

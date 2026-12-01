@@ -4,6 +4,8 @@ import { useMovieBuddy } from '../context/MovieBuddyContext';
 import { PageHeader } from '../components/PageHeader';
 import { SegmentedControl, type SegmentedOption } from '../components/ui/SegmentedControl';
 import { DataTable, type DataTableColumn } from '../components/ui/DataTable';
+import { Card } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
 
 const THRESHOLD_OPTIONS: SegmentedOption<string>[] = [
   { value: '0', label: 'All (> 0)' },
@@ -16,7 +18,7 @@ const EDGE_COLUMNS: DataTableColumn<GraphEdge>[] = [
     key: 'edge',
     header: 'Edge (u ↔ v)',
     headerClassName: 'w-36',
-    cellClassName: 'text-secondary tabular-nums font-mono text-mono-md whitespace-nowrap',
+    cellClassName: 'text-primary tabular-nums font-mono text-mono-md font-medium whitespace-nowrap',
     render: (edge) => `${edge.u.id} ↔ ${edge.v.id}`,
   },
   {
@@ -36,11 +38,14 @@ const EDGE_COLUMNS: DataTableColumn<GraphEdge>[] = [
     header: 'Weight',
     align: 'right',
     headerClassName: 'w-28',
-    cellClassName: 'text-secondary tabular-nums font-mono text-mono-md',
+    cellClassName: 'tabular-nums font-mono text-mono-md',
     render: (edge) => (
-      <span className="inline-flex items-center px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25 text-secondary">
+      <Badge
+        variant="outline"
+        className="rounded-md bg-secondary-container border-secondary/20 text-on-secondary-container font-mono text-mono-md"
+      >
         {edge.weight}
-      </span>
+      </Badge>
     ),
   },
 ];
@@ -73,9 +78,9 @@ export function GraphVisualizationPage() {
 
       <main className="flex-1 p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
         {/* Filter & Legend Bar */}
-        <section
+        <Card
           aria-label="Graph controls"
-          className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md"
+          className="bg-card border-outline-variant rounded-xl p-gutter-md shadow-xs flex-row flex-wrap items-center justify-between gap-gutter-md"
         >
           <div className="flex flex-wrap items-center gap-gutter-sm">
             <span className="font-label text-label-sm text-on-surface-variant">
@@ -91,13 +96,13 @@ export function GraphVisualizationPage() {
 
           <div className="flex flex-wrap items-center gap-gutter-md">
             <div className="flex items-center gap-1.5">
-              <span className="inline-block w-3 h-3 rounded-full bg-primary border border-tertiary" />
+              <span className="inline-block w-3 h-3 rounded-full bg-primary border-2 border-tertiary" />
               <span className="font-body text-body-sm text-on-surface-variant">
                 Selected Node
               </span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="inline-block w-3 h-3 rounded-full bg-surface-container border border-outline" />
+              <span className="inline-block w-3 h-3 rounded-full bg-white border border-outline" />
               <span className="font-body text-body-sm text-on-surface-variant">
                 Peer Node
               </span>
@@ -109,24 +114,27 @@ export function GraphVisualizationPage() {
               </span>
             </div>
           </div>
-        </section>
+        </Card>
 
         {/* Main Graph + Inspector Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
           {/* Full Network SVG Canvas (8 cols) */}
-          <section
+          <Card
             aria-label="Network graph canvas"
-            className="lg:col-span-8 bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm"
+            className="lg:col-span-8 bg-card border-outline-variant rounded-xl p-gutter-md gap-gutter-sm shadow-xs"
           >
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-headline text-headline-md text-on-surface">
                 Weighted Undirected Network
               </h2>
-              <span className="font-mono text-mono-sm text-secondary tabular-nums px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25">
+              <Badge
+                variant="outline"
+                className="font-mono text-mono-sm tabular-nums rounded-md bg-secondary-container border-secondary/20 text-on-secondary-container"
+              >
                 V = {users.length} · E = {edges.length}
-              </span>
+              </Badge>
             </div>
-            <div className="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
+            <div className="bg-surface-container border border-outline-variant rounded-lg p-3">
               <svg
                 viewBox="0 0 640 400"
                 className="w-full h-auto"
@@ -139,7 +147,7 @@ export function GraphVisualizationPage() {
                     edge.u.id === activeUserId || edge.v.id === activeUserId;
                   const stroke = isIncident
                     ? 'var(--color-secondary)'
-                    : 'var(--color-outline-variant)';
+                    : 'var(--color-surface-container-highest)';
                   const strokeWidth = isIncident ? 2 : 1.25;
                   return (
                     <line
@@ -168,7 +176,7 @@ export function GraphVisualizationPage() {
                           width={24}
                           height={18}
                           rx={4}
-                          fill="var(--color-surface-container-low)"
+                          fill="#FFFFFF"
                           stroke="var(--color-outline-variant)"
                         />
                         <text
@@ -178,6 +186,7 @@ export function GraphVisualizationPage() {
                           fill="var(--color-secondary)"
                           fontFamily="JetBrains Mono, monospace"
                           fontSize={10}
+                          fontWeight={600}
                         >
                           {edge.weight}
                         </text>
@@ -188,14 +197,12 @@ export function GraphVisualizationPage() {
                 {/* Vertex Nodes */}
                 {users.map((user) => {
                   const isActive = user.id === activeUserId;
-                  const fill = isActive
-                    ? 'var(--color-primary)'
-                    : 'var(--color-surface-container)';
+                  const fill = isActive ? 'var(--color-primary)' : '#FFFFFF';
                   const stroke = isActive
                     ? 'var(--color-tertiary)'
                     : 'var(--color-outline)';
                   const textFill = isActive
-                    ? 'var(--color-on-primary)'
+                    ? '#FFFFFF'
                     : 'var(--color-on-surface)';
                   const labelY = user.y > 220 ? user.y + 38 : user.y - 30;
                   return (
@@ -219,7 +226,7 @@ export function GraphVisualizationPage() {
                         r={22}
                         fill={fill}
                         stroke={stroke}
-                        strokeWidth={2}
+                        strokeWidth={isActive ? 3 : 1.75}
                       />
                       <text
                         x={user.x}
@@ -239,6 +246,7 @@ export function GraphVisualizationPage() {
                         fill="var(--color-on-surface-variant)"
                         fontFamily="Inter, sans-serif"
                         fontSize={11}
+                        fontWeight={500}
                       >
                         {user.name}
                       </text>
@@ -247,18 +255,21 @@ export function GraphVisualizationPage() {
                 })}
               </svg>
             </div>
-          </section>
+          </Card>
 
           {/* Vertex Inspector & C Adjacency List (4 cols) */}
           <aside aria-label="Vertex inspector" className="lg:col-span-4 flex flex-col gap-gutter-md">
-            <section className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <Card className="bg-card border-outline-variant rounded-xl p-gutter-md gap-gutter-sm shadow-xs">
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
                 <h2 className="font-title text-title-md text-on-surface">
                   {activeUser.name} ({activeUser.id})
                 </h2>
-                <span className="font-mono text-mono-sm text-secondary tabular-nums px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25">
+                <Badge
+                  variant="outline"
+                  className="font-mono text-mono-sm tabular-nums rounded-md bg-secondary-container border-secondary/20 text-on-secondary-container"
+                >
                   deg = {incidentEdges.length}
-                </span>
+                </Badge>
               </div>
               <div className="flex flex-col gap-1">
                 <span className="font-label text-label-sm text-on-surface-variant">
@@ -268,10 +279,10 @@ export function GraphVisualizationPage() {
                   {favTitles || 'None selected'}
                 </p>
               </div>
-            </section>
+            </Card>
 
             {/* C Adjacency List Dump */}
-            <section className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <Card className="bg-card border-outline-variant rounded-xl p-gutter-md gap-gutter-sm shadow-xs">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-title text-title-md text-on-surface">
                   Adjacency List (C)
@@ -292,15 +303,15 @@ export function GraphVisualizationPage() {
                       key={u.id}
                       type="button"
                       onClick={() => setActiveUserId(u.id)}
-                      className={`text-left p-2 rounded-md border transition-colors duration-150 cursor-pointer ${
+                      className={`text-left p-2.5 rounded-lg border transition-colors duration-150 cursor-pointer ${
                         isCurrent
-                          ? 'bg-surface-container-high border-primary'
-                          : 'bg-surface-container border-outline-variant hover:border-secondary'
+                          ? 'bg-accent border-primary/35'
+                          : 'bg-surface-container/60 border-outline-variant hover:border-primary/35'
                       }`}
                     >
                       <code
                         className={`font-mono text-mono-sm break-all ${
-                          isCurrent ? 'text-secondary' : 'text-on-surface-variant'
+                          isCurrent ? 'text-primary font-medium' : 'text-on-surface-variant'
                         }`}
                       >
                         {u.id} -&gt;{' '}
@@ -310,7 +321,7 @@ export function GraphVisualizationPage() {
                   );
                 })}
               </div>
-            </section>
+            </Card>
           </aside>
         </div>
 
