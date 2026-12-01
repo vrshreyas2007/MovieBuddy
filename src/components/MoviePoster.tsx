@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Film } from 'lucide-react';
 import { Movie } from '../data/movieData';
 
 interface MoviePosterProps {
@@ -17,9 +18,7 @@ export function MoviePoster({ movie, className = '', compact = false }: MoviePos
         aria-label={`${movie.title} poster`}
         className={`flex flex-col items-center justify-center bg-surface-container-highest border border-outline-variant text-center p-1.5 select-none ${className}`}
       >
-        <span className="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">
-          movie
-        </span>
+        <Film className="w-5 h-5 text-secondary" aria-hidden="true" />
         {!compact && (
           <span className="font-title text-body-sm text-on-surface mt-1 line-clamp-2">
             {movie.title}

@@ -1,31 +1,71 @@
 @import "tailwindcss";
 
+/*
+ * Theme adapted from 21st.dev "Supabase Sage" by serafimcloud
+ * https://21st.dev/community/themes/supabase-sage
+ */
+:root,
+.dark {
+  --background: #121212;
+  --foreground: #e2e8f0;
+  --card: #171717;
+  --card-foreground: #e2e8f0;
+  --popover: #242424;
+  --popover-foreground: #a9a9a9;
+  --primary: #008a50;
+  --primary-foreground: #f0fdf4;
+  --secondary: #242424;
+  --secondary-foreground: #fafafa;
+  --muted: #1f1f1f;
+  --muted-foreground: #a2a2a2;
+  --accent: #313131;
+  --accent-foreground: #fafafa;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #292929;
+  --input: #242424;
+  --ring: #4ade80;
+  --chart-1: #4ade80;
+  --chart-2: #60a5fa;
+  --chart-3: #a78bfa;
+  --chart-4: #fbbf24;
+  --chart-5: #2dd4bf;
+  --sidebar: #121212;
+  --sidebar-foreground: #898989;
+  --sidebar-primary: #008a50;
+  --sidebar-primary-foreground: #f0fdf4;
+  --sidebar-accent: #313131;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #292929;
+  --sidebar-ring: #4ade80;
+}
+
 @theme {
-  /* Colors */
-  --color-primary: #ADC6FF;
-  --color-on-primary: #002E6A;
-  --color-primary-container: #3B82F6;
-  --color-on-primary-container: #1E1E1E;
-  --color-secondary: #4FDBC8;
-  --color-on-secondary: #003731;
-  --color-secondary-container: #0F766E;
-  --color-on-secondary-container: #FFFFFF;
-  --color-tertiary: #FFB786;
-  --color-on-tertiary: #502400;
-  --color-error: #FFB4AB;
-  --color-on-error: #690005;
-  --color-background: #0D1426;
-  --color-on-background: #F1F5F9;
-  --color-surface: #0D1426;
-  --color-surface-container-lowest: #080D1A;
-  --color-surface-container-low: #131C33;
-  --color-surface-container: #18223D;
-  --color-surface-container-high: #1F2B4A;
-  --color-surface-container-highest: #283659;
-  --color-on-surface: #F8FAFC;
-  --color-on-surface-variant: #C2C6D6;
-  --color-outline: #8C909F;
-  --color-outline-variant: #2B3654;
+  /* Supabase Sage Surface & Accent Tokens */
+  --color-primary: #008A50;
+  --color-on-primary: #F0FDF4;
+  --color-primary-container: #00A35F;
+  --color-on-primary-container: #FFFFFF;
+  --color-secondary: #4ADE80;
+  --color-on-secondary: #052E16;
+  --color-secondary-container: #14532D;
+  --color-on-secondary-container: #F0FDF4;
+  --color-tertiary: #4ADE80;
+  --color-on-tertiary: #052E16;
+  --color-error: #F87171;
+  --color-on-error: #450A0A;
+  --color-background: #121212;
+  --color-on-background: #E2E8F0;
+  --color-surface: #121212;
+  --color-surface-container-lowest: #0B0B0B;
+  --color-surface-container-low: #171717;
+  --color-surface-container: #1F1F1F;
+  --color-surface-container-high: #242424;
+  --color-surface-container-highest: #313131;
+  --color-on-surface: #E2E8F0;
+  --color-on-surface-variant: #A2A2A2;
+  --color-outline: #737373;
+  --color-outline-variant: #292929;
 
   /* Border Radius */
   --radius-sm: 4px;
@@ -44,12 +84,12 @@
   --spacing-page-margin: 24px;
 
   /* Font Families */
-  --font-display: "Schibsted Grotesk", sans-serif;
-  --font-headline: "Schibsted Grotesk", sans-serif;
-  --font-title: "Schibsted Grotesk", sans-serif;
-  --font-body: "Lato", sans-serif;
-  --font-label: "Lato", sans-serif;
-  --font-mono: "Spline Sans Mono", monospace;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-headline: "Instrument Sans", system-ui, sans-serif;
+  --font-title: "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-label: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* Type Scale */
   --text-display-md: 36px;
@@ -69,12 +109,12 @@
 
   --text-headline-md: 20px;
   --text-headline-md--line-height: 26px;
-  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--letter-spacing: -0.15px;
   --text-headline-md--font-weight: 600;
 
-  --text-title-md: 16px;
-  --text-title-md--line-height: 22px;
-  --text-title-md--letter-spacing: 0px;
+  --text-title-md: 15px;
+  --text-title-md--line-height: 21px;
+  --text-title-md--letter-spacing: -0.1px;
   --text-title-md--font-weight: 600;
 
   --text-body-md: 14px;
@@ -89,13 +129,13 @@
 
   --text-label-lg: 14px;
   --text-label-lg--line-height: 18px;
-  --text-label-lg--letter-spacing: 0.1px;
-  --text-label-lg--font-weight: 600;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 500;
 
   --text-label-sm: 12px;
   --text-label-sm--line-height: 16px;
-  --text-label-sm--letter-spacing: 0.2px;
-  --text-label-sm--font-weight: 600;
+  --text-label-sm--letter-spacing: 0.1px;
+  --text-label-sm--font-weight: 500;
 
   --text-mono-md: 13px;
   --text-mono-md--line-height: 18px;
@@ -108,21 +148,6 @@
   --text-mono-sm--font-weight: 400;
 
   /* Transitions */
-  --transition-duration-state-change: 100ms;
+  --transition-duration-state-change: 120ms;
   --transition-timing-function-state-change: ease-out;
-}
-
-.material-symbols-outlined,
-.material-symbols-rounded,
-.material-symbols-sharp,
-.material-icons {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  line-height: 1 !important;
-  box-sizing: content-box;
-  overflow: hidden;
-  white-space: nowrap;
-  direction: ltr;
-  vertical-align: middle;
 }

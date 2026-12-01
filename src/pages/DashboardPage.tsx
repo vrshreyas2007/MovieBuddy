@@ -1,7 +1,10 @@
-import { MOVIES, formatAdjacencyList } from '../data/movieData';
+import { ArrowRight, Check, Film, GitFork, Heart, Network, Plus, TrendingUp } from 'lucide-react';
+import { MOVIES, PeerEdge, formatAdjacencyList } from '../data/movieData';
 import { useMovieBuddy } from '../context/MovieBuddyContext';
 import { PageHeader } from '../components/PageHeader';
 import { MoviePoster } from '../components/MoviePoster';
+import { StatCard } from '../components/ui/StatCard';
+import { DataTable, type DataTableColumn } from '../components/ui/DataTable';
 
 const PREVIEW_POSITIONS = [
   { x: 65, y: 50 },
@@ -9,6 +12,37 @@ const PREVIEW_POSITIONS = [
   { x: 65, y: 180 },
   { x: 315, y: 180 },
   { x: 190, y: 25 },
+];
+
+const SIMILARITY_COLUMNS: DataTableColumn<PeerEdge>[] = [
+  {
+    key: 'peer',
+    header: 'Peer User',
+    cellClassName: 'text-on-surface font-body text-body-md whitespace-nowrap',
+    render: (edge) => (
+      <span className="font-medium">
+        {edge.peer.name}{' '}
+        <span className="font-mono text-mono-sm text-outline">({edge.peer.id})</span>
+      </span>
+    ),
+  },
+  {
+    key: 'shared',
+    header: 'Shared Movies',
+    cellClassName: 'text-on-surface-variant font-body text-body-sm',
+    render: (edge) => edge.sharedTitles.join(', '),
+  },
+  {
+    key: 'weight',
+    header: 'Weight',
+    align: 'right',
+    cellClassName: 'text-secondary tabular-nums font-mono text-mono-md',
+    render: (edge) => (
+      <span className="inline-flex items-center px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25 text-secondary">
+        {edge.weight}
+      </span>
+    ),
+  },
 ];
 
 export function DashboardPage() {
@@ -43,77 +77,46 @@ export function DashboardPage() {
           aria-label="Graph summary metrics"
           className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch"
         >
-          <article className="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
-            <header className="flex items-center justify-between gap-2">
-              <h2 className="font-label text-label-sm text-on-surface-variant">
-                Selected Favourites
-              </h2>
-              <span className="font-mono text-mono-sm text-primary">{activeUserId}</span>
-            </header>
-            <div className="flex flex-col gap-1">
-              <p className="font-headline text-headline-lg text-on-surface tabular-nums">
-                {activeUser.favs.length} {activeUser.favs.length === 1 ? 'Movie' : 'Movies'}
-              </p>
-              <p className="font-body text-body-sm text-on-surface-variant">
-                Out of {MOVIES.length} sample catalog titles
-              </p>
-            </div>
-          </article>
+          <StatCard
+            label="Selected Favourites"
+            badge={activeUserId}
+            icon={<Heart className="w-3.5 h-3.5" />}
+            accent="primary"
+            value={`${activeUser.favs.length} ${activeUser.favs.length === 1 ? 'Movie' : 'Movies'}`}
+            subtitle={`Out of ${MOVIES.length} sample catalog titles`}
+          />
 
-          <article className="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
-            <header className="flex items-center justify-between gap-2">
-              <h2 className="font-label text-label-sm text-on-surface-variant">
-                Graph Vertices
-              </h2>
-              <span className="font-mono text-mono-sm text-secondary">V = {users.length}</span>
-            </header>
-            <div className="flex flex-col gap-1">
-              <p className="font-headline text-headline-lg text-on-surface tabular-nums">
-                {users.length} Users
-              </p>
-              <p className="font-body text-body-sm text-on-surface-variant">
-                Linked-list adjacency array
-              </p>
-            </div>
-          </article>
+          <StatCard
+            label="Graph Vertices"
+            badge={`V = ${users.length}`}
+            icon={<Network className="w-3.5 h-3.5" />}
+            accent="secondary"
+            value={`${users.length} Users`}
+            subtitle="Linked-list adjacency array"
+          />
 
-          <article className="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
-            <header className="flex items-center justify-between gap-2">
-              <h2 className="font-label text-label-sm text-on-surface-variant">
-                Weighted Edges
-              </h2>
-              <span className="font-mono text-mono-sm text-primary tabular-nums">
-                E = {allGraphEdges.length}
-              </span>
-            </header>
-            <div className="flex flex-col gap-1">
-              <p className="font-headline text-headline-lg text-on-surface tabular-nums">
-                {userEdges.length} {userEdges.length === 1 ? 'Peer' : 'Peers'}
-              </p>
-              <p className="font-body text-body-sm text-on-surface-variant">
-                Connected to active user
-              </p>
-            </div>
-          </article>
+          <StatCard
+            label="Weighted Edges"
+            badge={`E = ${allGraphEdges.length}`}
+            icon={<GitFork className="w-3.5 h-3.5" />}
+            accent="primary"
+            value={`${userEdges.length} ${userEdges.length === 1 ? 'Peer' : 'Peers'}`}
+            subtitle="Connected to active user"
+          />
 
-          <article className="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
-            <header className="flex items-center justify-between gap-2">
-              <h2 className="font-label text-label-sm text-on-surface-variant">
-                Top Similarity Weight
-              </h2>
-              <span className="font-mono text-mono-sm text-secondary">Jaccard</span>
-            </header>
-            <div className="flex flex-col gap-1">
-              <p className="font-headline text-headline-lg text-secondary tabular-nums">
-                {topEdge ? topEdge.weight.toFixed(2) : '0.00'}
-              </p>
-              <p className="font-body text-body-sm text-on-surface-variant truncate">
-                {topEdge
-                  ? `${topEdge.peer.name} (${topEdge.peer.id}) · ${topEdge.sharedIds.length} shared`
-                  : 'No shared movies yet'}
-              </p>
-            </div>
-          </article>
+          <StatCard
+            label="Top Similarity Weight"
+            badge="Overlap"
+            icon={<TrendingUp className="w-3.5 h-3.5" />}
+            accent="secondary"
+            value={topEdge ? String(topEdge.weight) : '0'}
+            valueClassName="text-secondary"
+            subtitle={
+              topEdge
+                ? `${topEdge.peer.name} (${topEdge.peer.id}) · ${topEdge.sharedIds.length} shared`
+                : 'No shared movies yet'
+            }
+          />
         </section>
 
         {/* Row 2: Two-Column Workspace */}
@@ -124,8 +127,9 @@ export function DashboardPage() {
             <section className="flex flex-col gap-gutter-md">
               <div className="flex items-center justify-between gap-gutter-sm">
                 <div className="flex flex-col gap-0.5">
-                  <h2 className="font-headline text-headline-md text-on-surface">
-                    Favourite Movies
+                  <h2 className="font-headline text-headline-md text-on-surface flex items-center gap-2">
+                    <Film className="w-4 h-4 text-secondary" aria-hidden="true" />
+                    <span>Favourite Movies</span>
                   </h2>
                   <p className="font-body text-body-sm text-on-surface-variant">
                     Toggle movies to update your node preferences before running the C graph engine.
@@ -134,9 +138,10 @@ export function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActivePage('explore-movies')}
-                  className="text-primary hover:underline shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-secondary hover:underline shrink-0 cursor-pointer"
                 >
                   <span className="font-label text-label-sm whitespace-nowrap">View all</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
 
@@ -147,16 +152,18 @@ export function DashboardPage() {
                     <article
                       key={movie.id}
                       className={`bg-surface-container-low border ${
-                        isFav ? 'border-primary' : 'border-outline-variant'
-                      } rounded-md p-3 flex items-center justify-between gap-3 transition-colors duration-state-change`}
+                        isFav
+                          ? 'border-primary/70 bg-surface-container/60'
+                          : 'border-outline-variant hover:border-primary/40 hover:bg-surface-container/50'
+                      } rounded-lg p-3 flex items-center justify-between gap-3 transition-all duration-150`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <MoviePoster
                           movie={movie}
                           compact
-                          className="w-12 h-16 object-cover rounded-sm border border-outline-variant shrink-0"
+                          className="w-12 h-16 object-cover rounded-md border border-outline-variant shrink-0"
                         />
-                        <div className="flex flex-col min-w-0">
+                        <div className="flex flex-col min-w-0 gap-0.5">
                           <h3 className="font-title text-title-md text-on-surface truncate">
                             {movie.title}
                           </h3>
@@ -169,15 +176,17 @@ export function DashboardPage() {
                         type="button"
                         onClick={() => toggleMovieFavourite(movie.id)}
                         aria-pressed={isFav}
-                        className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded border transition-colors duration-state-change cursor-pointer ${
+                        className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border transition-colors duration-150 cursor-pointer ${
                           isFav
                             ? 'bg-primary text-on-primary border-primary'
                             : 'bg-surface-container-high text-on-surface-variant border-outline-variant hover:border-secondary hover:text-secondary'
                         }`}
                       >
-                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                          {isFav ? 'check' : 'add'}
-                        </span>
+                        {isFav ? (
+                          <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : (
+                          <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
                         <span className="font-label text-label-sm whitespace-nowrap">
                           {isFav ? 'Liked' : 'Add'}
                         </span>
@@ -202,65 +211,26 @@ export function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActivePage('community')}
-                  className="text-primary hover:underline shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-secondary hover:underline shrink-0 cursor-pointer"
                 >
                   <span className="font-label text-label-sm whitespace-nowrap">Community</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="w-full overflow-x-auto bg-surface-container-low border border-outline-variant rounded-md">
-                <table className="w-full text-left border-collapse">
-                  <thead className="bg-surface-container border-b border-outline-variant">
-                    <tr>
-                      <th scope="col" className="px-4 py-3 text-on-surface-variant">
-                        <span className="font-label text-label-sm">Peer User</span>
-                      </th>
-                      <th scope="col" className="px-4 py-3 text-on-surface-variant">
-                        <span className="font-label text-label-sm">Shared Movies</span>
-                      </th>
-                      <th scope="col" className="px-4 py-3 text-on-surface-variant text-right">
-                        <span className="font-label text-label-sm">Weight</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-outline-variant">
-                    {userEdges.length === 0 ? (
-                      <tr>
-                        <td
-                          colSpan={3}
-                          className="px-4 py-4 text-center text-on-surface-variant font-body text-body-md"
-                        >
-                          No shared movies with peers yet. Select favourite movies above.
-                        </td>
-                      </tr>
-                    ) : (
-                      userEdges.map((edge) => (
-                        <tr
-                          key={edge.peer.id}
-                          className="hover:bg-surface-container transition-colors duration-state-change"
-                        >
-                          <td className="px-4 py-3 text-on-surface font-body text-body-md whitespace-nowrap">
-                            {edge.peer.name} ({edge.peer.id})
-                          </td>
-                          <td className="px-4 py-3 text-on-surface-variant font-body text-body-sm">
-                            {edge.sharedTitles.join(', ')}
-                          </td>
-                          <td className="px-4 py-3 text-right text-secondary tabular-nums font-mono text-mono-md">
-                            {edge.weight.toFixed(2)}
-                          </td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
+              <DataTable
+                columns={SIMILARITY_COLUMNS}
+                data={userEdges}
+                getRowKey={(edge) => edge.peer.id}
+                emptyMessage="No shared movies with peers yet. Select favourite movies above."
+              />
             </section>
           </div>
 
           {/* Right Column (5 cols): Graph Visualization Preview + Recommendations */}
           <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
             {/* Weighted Graph Visualization Preview */}
-            <section className="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+            <section className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex flex-col gap-0.5">
                   <h2 className="font-headline text-headline-md text-on-surface">
@@ -273,17 +243,15 @@ export function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActivePage('graph-visualization')}
-                  className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-secondary hover:text-secondary transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-secondary hover:text-secondary transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span className="font-label text-label-sm">Full Graph</span>
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                    arrow_forward
-                  </span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
 
               {/* Clean SVG Graph Canvas */}
-              <div className="bg-surface-container-lowest border border-outline-variant rounded p-2">
+              <div className="bg-surface-container-lowest border border-outline-variant rounded-md p-2">
                 <svg
                   viewBox="0 0 380 230"
                   className="w-full h-auto"
@@ -303,28 +271,28 @@ export function DashboardPage() {
                           y1={cy}
                           x2={pos.x}
                           y2={pos.y}
-                          stroke="#4FDBC8"
+                          stroke="var(--color-secondary)"
                           strokeWidth={1.5}
-                          strokeOpacity={0.7}
+                          strokeOpacity={0.75}
                         />
                         <rect
-                          x={midX - 18}
+                          x={midX - 12}
                           y={midY - 9}
-                          width={36}
+                          width={24}
                           height={18}
                           rx={4}
-                          fill="#131C33"
-                          stroke="#2B3654"
+                          fill="var(--color-surface-container-low)"
+                          stroke="var(--color-outline-variant)"
                         />
                         <text
                           x={midX}
                           y={midY + 4}
                           textAnchor="middle"
-                          fill="#4FDBC8"
-                          fontFamily="Spline Sans Mono, monospace"
+                          fill="var(--color-secondary)"
+                          fontFamily="JetBrains Mono, monospace"
                           fontSize={10}
                         >
-                          {edge.weight.toFixed(2)}
+                          {edge.weight}
                         </text>
                       </g>
                     );
@@ -342,16 +310,16 @@ export function DashboardPage() {
                           cx={pos.x}
                           cy={pos.y}
                           r={18}
-                          fill="#18223D"
-                          stroke="#8C909F"
+                          fill="var(--color-surface-container)"
+                          stroke="var(--color-outline)"
                           strokeWidth={1.5}
                         />
                         <text
                           x={pos.x}
                           y={pos.y + 4}
                           textAnchor="middle"
-                          fill="#F8FAFC"
-                          fontFamily="Spline Sans Mono, monospace"
+                          fill="var(--color-on-surface)"
+                          fontFamily="JetBrains Mono, monospace"
                           fontSize={11}
                         >
                           {edge.peer.id}
@@ -365,16 +333,16 @@ export function DashboardPage() {
                       cx={190}
                       cy={115}
                       r={22}
-                      fill="#3B82F6"
-                      stroke="#ADC6FF"
+                      fill="var(--color-primary)"
+                      stroke="var(--color-tertiary)"
                       strokeWidth={2}
                     />
                     <text
                       x={190}
                       y={119}
                       textAnchor="middle"
-                      fill="#FFFFFF"
-                      fontFamily="Spline Sans Mono, monospace"
+                      fill="var(--color-on-primary)"
+                      fontFamily="JetBrains Mono, monospace"
                       fontSize={12}
                       fontWeight={600}
                     >
@@ -385,7 +353,7 @@ export function DashboardPage() {
               </div>
 
               {/* Adjacency List Readout */}
-              <div className="bg-surface-container border border-outline-variant rounded p-3 flex flex-col gap-1">
+              <div className="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col gap-1">
                 <span className="font-label text-label-sm text-on-surface-variant">
                   C Adjacency List (Linked List)
                 </span>
@@ -409,15 +377,16 @@ export function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActivePage('recommendations')}
-                  className="text-primary hover:underline shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-secondary hover:underline shrink-0 cursor-pointer"
                 >
                   <span className="font-label text-label-sm whitespace-nowrap">See all</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
 
               <div className="flex flex-col gap-gutter-sm">
                 {recommendations.length === 0 ? (
-                  <div className="bg-surface-container-low border border-outline-variant rounded-md p-4">
+                  <div className="bg-surface-container-low border border-outline-variant rounded-lg p-4">
                     <p className="font-body text-body-md text-on-surface-variant">
                       You have already favourited all movies in this sample set.
                     </p>
@@ -426,18 +395,18 @@ export function DashboardPage() {
                   recommendations.slice(0, 3).map((item) => {
                     const viaLabels = item.contributors
                       .slice(0, 2)
-                      .map((c) => `${c.name.split(' ')[0]} (${c.weight.toFixed(2)})`)
+                      .map((c) => `${c.name.split(' ')[0]} (${c.weight})`)
                       .join(', ');
                     return (
                       <article
                         key={item.movie.id}
-                        className="bg-surface-container-low border border-outline-variant rounded-md p-3 flex items-center justify-between gap-3"
+                        className="bg-surface-container-low border border-outline-variant hover:border-primary/40 hover:bg-surface-container/50 rounded-lg p-3 flex items-center justify-between gap-3 transition-colors duration-150"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <MoviePoster
                             movie={item.movie}
                             compact
-                            className="w-10 h-14 object-cover rounded-sm border border-outline-variant shrink-0"
+                            className="w-10 h-14 object-cover rounded border border-outline-variant shrink-0"
                           />
                           <div className="flex flex-col min-w-0 gap-0.5">
                             <h3 className="font-title text-title-md text-on-surface truncate">
@@ -449,14 +418,15 @@ export function DashboardPage() {
                           </div>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
-                          <span className="font-mono text-mono-sm text-secondary tabular-nums">
-                            {item.totalScore.toFixed(2)}
+                          <span className="font-mono text-mono-sm text-secondary tabular-nums px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25">
+                            {item.totalScore}
                           </span>
                           <button
                             type="button"
                             onClick={() => addMovieFavourite(item.movie.id)}
-                            className="px-2.5 py-1.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-150 cursor-pointer"
                           >
+                            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                             <span className="font-label text-label-sm">Add</span>
                           </button>
                         </div>

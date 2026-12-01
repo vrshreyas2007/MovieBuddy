@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { Cpu, Globe, RotateCcw, Server } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { useMovieBuddy } from '../context/MovieBuddyContext';
+import { CodeBlock, CommandCopyBar } from '../components/ui/CodeBlock';
+import { DataTable, type DataTableColumn } from '../components/ui/DataTable';
 
 const C_GRAPH_SNIPPET = `typedef struct AdjNode {
   int dest;
-  double weight;
+  int weight;
   struct AdjNode* next;
 } AdjNode;
 
@@ -13,7 +15,7 @@ typedef struct {
   AdjNode** head;
 } Graph;
 
-void addUndirectedEdge(Graph* g, int u, int v, double w) {
+void addUndirectedEdge(Graph* g, int u, int v, int w) {
   AdjNode* n1 = malloc(sizeof(AdjNode));
   n1->dest = v; n1->weight = w;
   n1->next = g->head[u];
@@ -25,19 +27,39 @@ void addUndirectedEdge(Graph* g, int u, int v, double w) {
   g->head[v] = n2;
 }`;
 
+interface ComplexityRow {
+  operation: string;
+  complexity: string;
+}
+
+const COMPLEXITY_ROWS: ComplexityRow[] = [
+  { operation: 'Adjacency List Storage', complexity: 'O(V + 2E)' },
+  { operation: 'Pairwise Similarity Build', complexity: 'O(V² · M)' },
+  { operation: 'Recommendation Traversal', complexity: 'O(deg(u) · M)' },
+];
+
+const COMPLEXITY_COLUMNS: DataTableColumn<ComplexityRow>[] = [
+  {
+    key: 'operation',
+    header: 'Operation',
+    cellClassName: 'text-on-surface font-body text-body-md',
+    render: (row) => row.operation,
+  },
+  {
+    key: 'complexity',
+    header: 'Complexity',
+    align: 'right',
+    cellClassName: 'text-secondary tabular-nums font-mono text-mono-md',
+    render: (row) => (
+      <span className="inline-flex items-center px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25 text-secondary">
+        {row.complexity}
+      </span>
+    ),
+  },
+];
+
 export function HowItWorksPage() {
   const { resetSampleData } = useMovieBuddy();
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(C_GRAPH_SNIPPET);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Ignore clipboard failure
-    }
-  };
 
   return (
     <>
@@ -53,30 +75,51 @@ export function HowItWorksPage() {
           aria-label="Technology stack"
           className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch"
         >
-          <article className="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <article className="h-full bg-surface-container-low border border-outline-variant hover:border-primary/40 rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-150">
             <header className="flex items-center justify-between gap-2">
-              <h2 className="font-title text-title-md text-on-surface">1. Frontend UI</h2>
-              <span className="font-mono text-mono-sm text-primary">HTML / JS</span>
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-secondary/10 border border-secondary/30 text-secondary">
+                  <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+                <h2 className="font-title text-title-md text-on-surface">1. Frontend UI</h2>
+              </div>
+              <span className="font-mono text-mono-sm text-secondary px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25">
+                HTML / JS
+              </span>
             </header>
             <p className="font-body text-body-md text-on-surface-variant text-pretty">
               Captures favourite movie selections, sends the active user payload via fetch(), and renders similarity tables and the SVG graph.
             </p>
           </article>
 
-          <article className="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <article className="h-full bg-surface-container-low border border-outline-variant hover:border-primary/40 rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-150">
             <header className="flex items-center justify-between gap-2">
-              <h2 className="font-title text-title-md text-on-surface">2. Backend Bridge</h2>
-              <span className="font-mono text-mono-sm text-primary">PHP 8</span>
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-secondary/10 border border-secondary/30 text-secondary">
+                  <Server className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+                <h2 className="font-title text-title-md text-on-surface">2. Backend Bridge</h2>
+              </div>
+              <span className="font-mono text-mono-sm text-secondary px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25">
+                PHP 8
+              </span>
             </header>
             <p className="font-body text-body-md text-on-surface-variant text-pretty">
               Receives JSON requests, passes user preference vectors to the compiled C binary via proc_open(), and returns stdout JSON.
             </p>
           </article>
 
-          <article className="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <article className="h-full bg-surface-container-low border border-outline-variant hover:border-secondary/40 rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-150">
             <header className="flex items-center justify-between gap-2">
-              <h2 className="font-title text-title-md text-on-surface">3. Graph Engine</h2>
-              <span className="font-mono text-mono-sm text-secondary">Standard C</span>
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-secondary/10 border border-secondary/30 text-secondary">
+                  <Cpu className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+                <h2 className="font-title text-title-md text-on-surface">3. Graph Engine</h2>
+              </div>
+              <span className="font-mono text-mono-sm text-secondary px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25">
+                Standard C
+              </span>
             </header>
             <p className="font-body text-body-md text-on-surface-variant text-pretty">
               Constructs the weighted undirected graph as a linked-list adjacency array, computes similarity weights, and ranks recommendations.
@@ -87,52 +130,38 @@ export function HowItWorksPage() {
         {/* C Data Structure & Algorithm Details */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
           {/* Left 6 Cols: C Code Snippet */}
-          <section className="lg:col-span-6 bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-            <div className="flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
-              <h2 className="font-headline text-headline-md text-on-surface">
-                C Linked-List Adjacency Graph
-              </h2>
-              <div className="flex items-center gap-gutter-sm">
-                <span className="font-mono text-mono-sm text-secondary">graph_engine.c</span>
-                <button
-                  type="button"
-                  onClick={handleCopyCode}
-                  className="px-2 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer"
-                >
-                  {copied ? 'Copied' : 'Copy'}
-                </button>
-              </div>
-            </div>
+          <section className="lg:col-span-6 bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <h2 className="font-headline text-headline-md text-on-surface">
+              C Linked-List Adjacency Graph
+            </h2>
 
-            <pre className="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md overflow-x-auto">
-              <code className="font-mono text-mono-sm text-on-surface-variant">
-                {C_GRAPH_SNIPPET}
-              </code>
-            </pre>
+            <CodeBlock
+              filename="graph_engine.c"
+              language="C11"
+              code={C_GRAPH_SNIPPET}
+            />
 
-            <div className="bg-surface-container border border-outline-variant rounded px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-mono-sm text-outline">Compile:</span>
-              <code className="font-mono text-mono-sm text-primary">
-                gcc -O2 -Wall graph_engine.c -o graph_engine
-              </code>
-            </div>
+            <CommandCopyBar
+              label="Compile:"
+              command="gcc -O2 -Wall graph_engine.c -o graph_engine"
+            />
           </section>
 
           {/* Right 6 Cols: Formulas & Complexity */}
           <section className="lg:col-span-6 flex flex-col gap-gutter-md">
-            <article className="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <article className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
               <h2 className="font-headline text-headline-md text-on-surface">
                 Similarity &amp; Scoring
               </h2>
-              <div className="bg-surface-container border border-outline-variant rounded p-3 flex flex-col gap-1">
-                <span className="font-label text-label-sm text-primary">
-                  1. Edge Weight (Jaccard Similarity)
+              <div className="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col gap-1">
+                <span className="font-label text-label-sm text-secondary">
+                  1. Edge Weight (Shared Movies)
                 </span>
                 <code className="font-mono text-mono-md text-on-surface">
-                  w(u, v) = |Fav(u) ∩ Fav(v)| / |Fav(u) ∪ Fav(v)|
+                  w(u, v) = |Fav(u) ∩ Fav(v)|
                 </code>
               </div>
-              <div className="bg-surface-container border border-outline-variant rounded p-3 flex flex-col gap-1">
+              <div className="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col gap-1">
                 <span className="font-label text-label-sm text-secondary">
                   2. Movie Recommendation Score
                 </span>
@@ -143,57 +172,23 @@ export function HowItWorksPage() {
             </article>
 
             {/* Complexity Table */}
-            <div className="w-full overflow-x-auto bg-surface-container-low border border-outline-variant rounded-md">
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-surface-container border-b border-outline-variant">
-                  <tr>
-                    <th scope="col" className="px-4 py-3 text-on-surface-variant">
-                      <span className="font-label text-label-sm">Operation</span>
-                    </th>
-                    <th scope="col" className="px-4 py-3 text-on-surface-variant text-right">
-                      <span className="font-label text-label-sm">Complexity</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-outline-variant">
-                  <tr>
-                    <td className="px-4 py-3 text-on-surface font-body text-body-md">
-                      Adjacency List Storage
-                    </td>
-                    <td className="px-4 py-3 text-right text-secondary tabular-nums font-mono text-mono-md">
-                      O(V + 2E)
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 text-on-surface font-body text-body-md">
-                      Pairwise Similarity Build
-                    </td>
-                    <td className="px-4 py-3 text-right text-secondary tabular-nums font-mono text-mono-md">
-                      O(V² · M)
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 text-on-surface font-body text-body-md">
-                      Recommendation Traversal
-                    </td>
-                    <td className="px-4 py-3 text-right text-secondary tabular-nums font-mono text-mono-md">
-                      O(deg(u) · M)
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <DataTable
+              columns={COMPLEXITY_COLUMNS}
+              data={COMPLEXITY_ROWS}
+              getRowKey={(row) => row.operation}
+            />
 
-            <div className="flex items-center justify-between bg-surface-container-low border border-outline-variant rounded-md px-gutter-md py-3 gap-gutter-sm">
+            <div className="flex items-center justify-between bg-surface-container-low border border-outline-variant rounded-lg px-gutter-md py-3 gap-gutter-sm">
               <span className="font-body text-body-sm text-on-surface-variant">
                 Restore default sample student favourite lists across all 6 vertices.
               </span>
               <button
                 type="button"
                 onClick={resetSampleData}
-                className="px-3 py-1.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-secondary hover:text-secondary font-label text-label-sm whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-secondary hover:text-secondary font-label text-label-sm whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer"
               >
-                Reset Sample Data
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Reset Sample Data</span>
               </button>
             </div>
           </section>

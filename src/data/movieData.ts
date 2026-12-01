@@ -1,3 +1,12 @@
+import inceptionPoster from '../assets/posters/inception.jpg';
+import interstellarPoster from '../assets/posters/interstellar.jpg';
+import matrixPoster from '../assets/posters/the-matrix.png';
+import parasitePoster from '../assets/posters/parasite.png';
+import darkKnightPoster from '../assets/posters/the-dark-knight.jpg';
+import whiplashPoster from '../assets/posters/whiplash.jpg';
+import dunePoster from '../assets/posters/dune.jpg';
+import socialNetworkPoster from '../assets/posters/the-social-network.png';
+
 export type PageId =
   | 'dashboard'
   | 'explore-movies'
@@ -55,64 +64,56 @@ export const MOVIES: Movie[] = [
     title: 'Inception',
     year: '2010',
     genre: 'Sci-Fi',
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBtO0PJtHw77eIL6tTheGxlKbNanYOMJ6gRanPHbxojcJDF4cPHK4FJVqDRNGVD2RWVeC_NmBArfTTEor8LTIxuOXQFidDz0IWM2FZVgHwFlVBLnlTSM3YVFji88VNoC2Nu3Ptlo5V5oI--6FN-WLYI_fMENz8DR30qD_gvoKWCFuGju0IUrKEBuHi1FZYlg4rPF7RIgWCx42vpV3FTUrLzQqvmtP2q9ZxyJin4g7I6pa74Nx5A2T7acEI',
+    poster: inceptionPoster,
   },
   {
     id: 'M2',
     title: 'Interstellar',
     year: '2014',
     genre: 'Sci-Fi',
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrA4iL3M9jUy-oT2FWhCEQAU6Ncz-1DdLKBn7acKoVXMGSsqzVtD1E26lcEHuRc9m8EMvYWKSPqZqKahtaY0WtI72hEqAmF739TR7IxBj6JEubC7FFyLjYb0-sJtofgPJ2eKSNyPir-LEvZQMsB4oMN-Bl0XQ5HxdMNJt5tptfEf9RxWxJ0012ddQYIbMTofTMvgyrn7lE8_U9j0mSHJwUAD4z44AysLyLSvagB3aupPM-0KpK0OZGyyg1ggISY',
+    poster: interstellarPoster,
   },
   {
     id: 'M3',
     title: 'The Matrix',
     year: '1999',
     genre: 'Action',
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBL7PzolMQbfahOAe2pG8WYYqOg5zo9EcFEp0xKP4rQVrXKgvH_cLiKotgRUn0MK_JVW1TWxwMmc8P7gmMLuMXxzonSh_LHzHl8mW5np0abq1HsF5DhyOJxjp3Tb1pGlo9idHeQrWEqEJyAfVDrkq40ro7zt2v_5u-soqUOyK2UySwK7ea52Obhhll36CI2VvEd7OhGSMF4sjBiEw71rlc_o8JBNz26DoHzFP81wULp1TDnjGjJXg',
+    poster: matrixPoster,
   },
   {
     id: 'M4',
     title: 'Parasite',
     year: '2019',
     genre: 'Thriller',
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDfXnd6MR2amh7QBJRoltP3OLvRE5M6Cm5maHnZnOorLJPgAYZYvUELjx1xYvwAiqM1Hd6xAT2vvISh4ZSs020snqeiffiFSxhtX0dViUEOVHkLS09VEnhuJAGZPm2aic36kxcNCVUW0yaV-m4qHLm1cPFWBTaA3_vqcO3HnXqHvgRnnvXyh960EO0hN2IuON6kkCn4tLLVu5yNzsnlmmR1Uc81FgforiBXS-1MmZxZ4mkYhuVDU5hwkQ',
+    poster: parasitePoster,
   },
   {
     id: 'M5',
     title: 'The Dark Knight',
     year: '2008',
     genre: 'Crime',
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCiSZIWInVjxweBoBUeRCNeIMoQM7HOahVXDvpWwvQudKCkuRBBkRjs1493WmvokzyJBQQbTyceZ6llQ7N4_KvrrROq-bEZkNxnD4RDi36_WEAvw-LuIfEgm27VLi08G9rYIusT0dzWHHE4xd1wzExhlBnzhJXYhtcZfH7lI1ZLUCFt0i8u_j-pXcEWuxt5miQQLeinUG9vFu1Bp1FRx1Wy6l64OUioCD9LrcGhMeLvQ6rdW44jlVHsInAb',
+    poster: darkKnightPoster,
   },
   {
     id: 'M6',
     title: 'Whiplash',
     year: '2014',
     genre: 'Drama',
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBl8uHfZuLpNyucqATF-7jSAfCZxos2hV5liK4mWMAtGsCTHEw5KWzhph9HcrjbPH8NaVGXD6Amqcwhg7-1VCuQvlITBRYKCUZmVFR_fGpBNQ2WCH5YGl3yGQGiMsH0myc6ibgH_nQ5pzdCFq5cGL-YnrBfH03_Bm6dkbddBFfJ66MxbAVdZyxvyNseJEBBNMj-wjAiLgLe5eQ3A7GEtUdIXH4Ubz179OULiaxJsZEInmRU6fXudxHjVQ',
+    poster: whiplashPoster,
   },
   {
     id: 'M7',
     title: 'Dune',
     year: '2021',
     genre: 'Sci-Fi',
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAlWHYYTNq3PbkazrmXeuAD8wjAz9zfOpN1sx-hQrU4ySOSqzq5BHZCxctDqbVl4YXtxoOYCDd31lVJ2t0iXw8K4JwctPLHUO8eA-cXF4UMP-i4J2auSC8Bs6QimU8rhptgd04Eped9Ci8I7aZBCuVFxJCeIkmppYn6ZaVSW0H0dTYRoBboZDt5ayWsfzKT5OEgAQhEvSI_Our6AhNyCjvFHspj1aBLr-qZ0TI5P_GXG2WX-jg',
+    poster: dunePoster,
   },
   {
     id: 'M8',
     title: 'The Social Network',
     year: '2010',
     genre: 'Drama',
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCoMOHDEEKUD_Surw9lYizsRXns5nHr7y5wENKekqSI2XYfHRGzfB9qMXKH4tRRqTSAKGp7adAgKIizgZtsjmibsDpyuBmpZWmxJOEGnwqI3DsSsxa6xFJMDluAsK79ht0HIYnO2apS3gTFYbdt6yU0Lthsg5p8h4CsH3FyWtVApU0a0WNQFfcLzVIi3TYts0FUyrjIDFrxbDF_GOoD4EAF_J0fVb9yyqBoWzkER4CvdiedF9tlONhurqOROuVi',
+    poster: socialNetworkPoster,
   },
 ];
 
@@ -133,13 +134,12 @@ export function getMovieById(id: string): Movie | undefined {
   return MOVIE_MAP[id];
 }
 
-export function computeJaccardWeight(favsA: string[], favsB: string[]): {
+export function computeSharedWeight(favsA: string[], favsB: string[]): {
   sharedIds: string[];
   weight: number;
 } {
   const sharedIds = favsA.filter((mId) => favsB.includes(mId));
-  const unionCount = new Set([...favsA, ...favsB]).size;
-  const weight = unionCount > 0 ? sharedIds.length / unionCount : 0;
+  const weight = sharedIds.length;
   return { sharedIds, weight };
 }
 
@@ -155,7 +155,7 @@ export function computeUserEdges(
   const edges: PeerEdge[] = [];
 
   for (const peer of peers) {
-    const { sharedIds, weight } = computeJaccardWeight(activeUser.favs, peer.favs);
+    const { sharedIds, weight } = computeSharedWeight(activeUser.favs, peer.favs);
     if (includeZero || weight > 0) {
       edges.push({
         peer,
@@ -182,7 +182,7 @@ export function computeAllGraphEdges(
     for (let j = i + 1; j < users.length; j++) {
       const u = users[i];
       const v = users[j];
-      const { sharedIds, weight } = computeJaccardWeight(u.favs, v.favs);
+      const { sharedIds, weight } = computeSharedWeight(u.favs, v.favs);
       if (weight > 0 && weight >= minThreshold) {
         edges.push({
           u,
@@ -253,6 +253,6 @@ export function formatAdjacencyList(userId: string, edges: PeerEdge[]): string {
   if (edges.length === 0) {
     return `${userId} -> NULL`;
   }
-  const nodes = edges.map((e) => `[${e.peer.id}: ${e.weight.toFixed(2)}]`).join(' -> ');
+  const nodes = edges.map((e) => `[${e.peer.id}: ${e.weight}]`).join(' -> ');
   return `${userId} -> ${nodes} -> NULL`;
 }

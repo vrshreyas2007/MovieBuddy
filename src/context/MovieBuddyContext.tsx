@@ -66,7 +66,7 @@ export function MovieBuddyProvider({ children }: { children: React.ReactNode }) 
   const [users, setUsers] = useState<UserNode[]>(loadUsersFromStorage);
   const [activeUserId, setActiveUserIdState] = useState<string>('U01');
   const [activePage, setActivePageState] = useState<PageId>(getInitialPageFromHash);
-  const [lastRunLabel, setLastRunLabel] = useState<string>('Last run: 0.4ms');
+  const [lastRunLabel, setLastRunLabel] = useState<string>('Last run: 1ms');
 
   useEffect(() => {
     try {
@@ -105,8 +105,8 @@ export function MovieBuddyProvider({ children }: { children: React.ReactNode }) 
     const t0 = performance.now();
     computeAllGraphEdges(updatedUsers, 0);
     computeRecommendations(updatedUsers, userId);
-    const elapsed = Math.max(0.1, performance.now() - t0);
-    setLastRunLabel(`${prefix}: ${elapsed.toFixed(1)}ms`);
+    const elapsed = Math.max(1, Math.round(performance.now() - t0));
+    setLastRunLabel(`${prefix}: ${elapsed}ms`);
   }, []);
 
   const toggleMovieFavourite = useCallback(
@@ -145,8 +145,8 @@ export function MovieBuddyProvider({ children }: { children: React.ReactNode }) 
     const t0 = performance.now();
     computeAllGraphEdges(users, 0);
     computeRecommendations(users, activeUserId);
-    const elapsed = Math.max(0.2, performance.now() - t0);
-    setLastRunLabel(`C engine synced · ${elapsed.toFixed(1)}ms`);
+    const elapsed = Math.max(1, Math.round(performance.now() - t0));
+    setLastRunLabel(`C engine synced · ${elapsed}ms`);
   }, [users, activeUserId]);
 
   const resetSampleData = useCallback(() => {

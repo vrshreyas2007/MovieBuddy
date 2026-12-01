@@ -1,10 +1,17 @@
 import { useState, useMemo } from 'react';
+import { Check, Plus, Search } from 'lucide-react';
 import { MOVIES, countPeerLikes } from '../data/movieData';
 import { useMovieBuddy } from '../context/MovieBuddyContext';
 import { PageHeader } from '../components/PageHeader';
 import { MoviePoster } from '../components/MoviePoster';
+import { SegmentedControl, type SegmentedOption } from '../components/ui/SegmentedControl';
 
 const GENRES = ['All', 'Sci-Fi', 'Thriller', 'Drama', 'Action', 'Crime'] as const;
+
+const GENRE_OPTIONS: SegmentedOption<string>[] = GENRES.map((genre) => ({
+  value: genre,
+  label: genre === 'All' ? `All (${MOVIES.length})` : genre,
+}));
 
 export function ExploreMoviesPage() {
   const { users, activeUserId, activeUser, toggleMovieFavourite } = useMovieBuddy();
@@ -31,51 +38,35 @@ export function ExploreMoviesPage() {
         {/* Filter & Search Bar */}
         <section
           aria-label="Catalog filters"
-          className="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md"
+          className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md"
         >
-          <div className="flex flex-wrap items-center gap-gutter-sm">
-            {GENRES.map((genre) => {
-              const isActive = activeGenre === genre;
-              const label = genre === 'All' ? `All (${MOVIES.length})` : genre;
-              return (
-                <button
-                  key={genre}
-                  type="button"
-                  onClick={() => setActiveGenre(genre)}
-                  className={`px-3 py-1.5 rounded border transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer ${
-                    isActive
-                      ? 'bg-primary text-on-primary border-primary'
-                      : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-secondary hover:text-on-surface'
-                  }`}
-                >
-                  <span className="font-label text-label-sm">{label}</span>
-                </button>
-              );
-            })}
-          </div>
+          <SegmentedControl
+            label="Filter movies by genre"
+            options={GENRE_OPTIONS}
+            value={activeGenre}
+            onValueChange={setActiveGenre}
+          />
 
           <div className="flex items-center gap-gutter-md">
-            <div className="relative flex-1 md:w-60">
-              <span
-                className="material-symbols-outlined text-[18px] text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            <div className="relative flex-1 md:w-64">
+              <Search
+                className="w-4 h-4 text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
-              >
-                search
-              </span>
+              />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search title..."
                 aria-label="Search movies by title"
-                className="w-full pl-9 pr-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface placeholder-outline text-body-md font-body focus:border-primary focus:outline-none"
+                className="w-full pl-9 pr-3 py-1.5 rounded-md bg-surface-container border border-outline-variant text-on-surface placeholder-outline text-body-md font-body focus:border-primary focus:outline-none transition-colors duration-150"
               />
             </div>
             <div className="flex items-center gap-gutter-xs shrink-0">
               <span className="font-body text-body-sm text-on-surface-variant">Selected:</span>
               <span
                 role="status"
-                className="inline-flex items-center justify-center px-2 py-0.5 rounded-sm bg-surface-container-high text-primary border border-outline-variant tabular-nums font-mono text-mono-sm"
+                className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md bg-secondary/10 text-secondary border border-secondary/25 tabular-nums font-mono text-mono-sm"
               >
                 {activeUser.favs.length}
               </span>
@@ -89,7 +80,7 @@ export function ExploreMoviesPage() {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter-md items-stretch"
         >
           {filteredMovies.length === 0 ? (
-            <div className="col-span-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
+            <div className="col-span-full bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
               <p className="font-body text-body-md text-on-surface-variant">
                 No sample movies match your current filter.
               </p>
@@ -99,7 +90,7 @@ export function ExploreMoviesPage() {
                   setActiveGenre('All');
                   setSearchQuery('');
                 }}
-                className="px-3 py-1.5 rounded bg-surface-container-high text-primary border border-outline-variant hover:border-primary font-label text-label-sm cursor-pointer"
+                className="px-3 py-1.5 rounded-md bg-surface-container-high text-secondary border border-outline-variant hover:border-secondary font-label text-label-sm cursor-pointer"
               >
                 Clear Filters
               </button>
@@ -113,13 +104,15 @@ export function ExploreMoviesPage() {
                 <article
                   key={movie.id}
                   className={`h-full bg-surface-container-low border ${
-                    isFav ? 'border-primary' : 'border-outline-variant'
-                  } rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change`}
+                    isFav
+                      ? 'border-primary/70 bg-surface-container/50'
+                      : 'border-outline-variant hover:border-primary/40'
+                  } rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-150`}
                 >
                   <div className="flex flex-col gap-gutter-sm">
                     <MoviePoster
                       movie={movie}
-                      className="w-full aspect-[2/3] object-cover rounded-sm border border-outline-variant"
+                      className="w-full aspect-[2/3] object-cover rounded-md border border-outline-variant"
                     />
                     <header className="flex items-start justify-between gap-2">
                       <div className="flex flex-col gap-0.5 min-w-0">
@@ -130,7 +123,7 @@ export function ExploreMoviesPage() {
                           {movie.genre} · {movie.year}
                         </p>
                       </div>
-                      <span className="font-mono text-mono-sm text-outline shrink-0">
+                      <span className="font-mono text-mono-sm text-outline shrink-0 px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant">
                         {movie.id}
                       </span>
                     </header>
@@ -144,15 +137,17 @@ export function ExploreMoviesPage() {
                       type="button"
                       onClick={() => toggleMovieFavourite(movie.id)}
                       aria-pressed={isFav}
-                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded border transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-md border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                         isFav
                           ? 'bg-primary text-on-primary border-primary'
                           : 'bg-surface-container-high text-on-surface border-outline-variant hover:border-secondary hover:text-secondary'
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                        {isFav ? 'check' : 'add'}
-                      </span>
+                      {isFav ? (
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      ) : (
+                        <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
                       <span className="font-label text-label-sm">
                         {isFav ? 'Liked' : 'Add'}
                       </span>

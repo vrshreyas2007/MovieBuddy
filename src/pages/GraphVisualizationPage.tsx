@@ -1,12 +1,48 @@
 import { useState, useMemo } from 'react';
-import { MOVIE_MAP, computeAllGraphEdges } from '../data/movieData';
+import { GraphEdge, MOVIE_MAP, computeAllGraphEdges } from '../data/movieData';
 import { useMovieBuddy } from '../context/MovieBuddyContext';
 import { PageHeader } from '../components/PageHeader';
+import { SegmentedControl, type SegmentedOption } from '../components/ui/SegmentedControl';
+import { DataTable, type DataTableColumn } from '../components/ui/DataTable';
 
-const THRESHOLDS = [
-  { value: 0, label: 'All (> 0.00)' },
-  { value: 0.25, label: '≥ 0.25' },
-  { value: 0.4, label: '≥ 0.40' },
+const THRESHOLD_OPTIONS: SegmentedOption<string>[] = [
+  { value: '0', label: 'All (> 0)' },
+  { value: '2', label: '≥ 2' },
+  { value: '3', label: '≥ 3' },
+];
+
+const EDGE_COLUMNS: DataTableColumn<GraphEdge>[] = [
+  {
+    key: 'edge',
+    header: 'Edge (u ↔ v)',
+    headerClassName: 'w-36',
+    cellClassName: 'text-secondary tabular-nums font-mono text-mono-md whitespace-nowrap',
+    render: (edge) => `${edge.u.id} ↔ ${edge.v.id}`,
+  },
+  {
+    key: 'users',
+    header: 'Users',
+    cellClassName: 'text-on-surface font-body text-body-md whitespace-nowrap',
+    render: (edge) => `${edge.u.name} & ${edge.v.name}`,
+  },
+  {
+    key: 'shared',
+    header: 'Shared Movies',
+    cellClassName: 'text-on-surface-variant font-body text-body-sm',
+    render: (edge) => edge.sharedTitles.join(', '),
+  },
+  {
+    key: 'weight',
+    header: 'Weight',
+    align: 'right',
+    headerClassName: 'w-28',
+    cellClassName: 'text-secondary tabular-nums font-mono text-mono-md',
+    render: (edge) => (
+      <span className="inline-flex items-center px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25 text-secondary">
+        {edge.weight}
+      </span>
+    ),
+  },
 ];
 
 export function GraphVisualizationPage() {
@@ -39,34 +75,23 @@ export function GraphVisualizationPage() {
         {/* Filter & Legend Bar */}
         <section
           aria-label="Graph controls"
-          className="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md"
+          className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md"
         >
           <div className="flex flex-wrap items-center gap-gutter-sm">
             <span className="font-label text-label-sm text-on-surface-variant">
               Min Weight:
             </span>
-            {THRESHOLDS.map((t) => {
-              const isActive = minThreshold === t.value;
-              return (
-                <button
-                  key={t.value}
-                  type="button"
-                  onClick={() => setMinThreshold(t.value)}
-                  className={`px-3 py-1.5 rounded border transition-colors duration-state-change whitespace-nowrap cursor-pointer ${
-                    isActive
-                      ? 'bg-primary text-on-primary border-primary'
-                      : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-secondary'
-                  }`}
-                >
-                  <span className="font-label text-label-sm">{t.label}</span>
-                </button>
-              );
-            })}
+            <SegmentedControl
+              label="Minimum similarity weight threshold"
+              options={THRESHOLD_OPTIONS}
+              value={String(minThreshold)}
+              onValueChange={(val) => setMinThreshold(Number(val))}
+            />
           </div>
 
           <div className="flex flex-wrap items-center gap-gutter-md">
             <div className="flex items-center gap-1.5">
-              <span className="inline-block w-3 h-3 rounded-full bg-primary-container border border-primary" />
+              <span className="inline-block w-3 h-3 rounded-full bg-primary border border-tertiary" />
               <span className="font-body text-body-sm text-on-surface-variant">
                 Selected Node
               </span>
@@ -91,17 +116,17 @@ export function GraphVisualizationPage() {
           {/* Full Network SVG Canvas (8 cols) */}
           <section
             aria-label="Network graph canvas"
-            className="lg:col-span-8 bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm"
+            className="lg:col-span-8 bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm"
           >
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-headline text-headline-md text-on-surface">
                 Weighted Undirected Network
               </h2>
-              <span className="font-mono text-mono-sm text-secondary tabular-nums">
+              <span className="font-mono text-mono-sm text-secondary tabular-nums px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25">
                 V = {users.length} · E = {edges.length}
               </span>
             </div>
-            <div className="bg-surface-container-lowest border border-outline-variant rounded p-3">
+            <div className="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
               <svg
                 viewBox="0 0 640 400"
                 className="w-full h-auto"
@@ -112,7 +137,9 @@ export function GraphVisualizationPage() {
                 {edges.map((edge) => {
                   const isIncident =
                     edge.u.id === activeUserId || edge.v.id === activeUserId;
-                  const stroke = isIncident ? '#4FDBC8' : '#2B3654';
+                  const stroke = isIncident
+                    ? 'var(--color-secondary)'
+                    : 'var(--color-outline-variant)';
                   const strokeWidth = isIncident ? 2 : 1.25;
                   return (
                     <line
@@ -136,23 +163,23 @@ export function GraphVisualizationPage() {
                     return (
                       <g key={`label-${edge.u.id}-${edge.v.id}`}>
                         <rect
-                          x={mx - 17}
+                          x={mx - 12}
                           y={my - 9}
-                          width={34}
+                          width={24}
                           height={18}
                           rx={4}
-                          fill="#131C33"
-                          stroke="#2B3654"
+                          fill="var(--color-surface-container-low)"
+                          stroke="var(--color-outline-variant)"
                         />
                         <text
                           x={mx}
                           y={my + 4}
                           textAnchor="middle"
-                          fill="#4FDBC8"
-                          fontFamily="Spline Sans Mono, monospace"
+                          fill="var(--color-secondary)"
+                          fontFamily="JetBrains Mono, monospace"
                           fontSize={10}
                         >
-                          {edge.weight.toFixed(2)}
+                          {edge.weight}
                         </text>
                       </g>
                     );
@@ -161,8 +188,15 @@ export function GraphVisualizationPage() {
                 {/* Vertex Nodes */}
                 {users.map((user) => {
                   const isActive = user.id === activeUserId;
-                  const fill = isActive ? '#3B82F6' : '#18223D';
-                  const stroke = isActive ? '#ADC6FF' : '#8C909F';
+                  const fill = isActive
+                    ? 'var(--color-primary)'
+                    : 'var(--color-surface-container)';
+                  const stroke = isActive
+                    ? 'var(--color-tertiary)'
+                    : 'var(--color-outline)';
+                  const textFill = isActive
+                    ? 'var(--color-on-primary)'
+                    : 'var(--color-on-surface)';
                   const labelY = user.y > 220 ? user.y + 38 : user.y - 30;
                   return (
                     <g
@@ -191,8 +225,8 @@ export function GraphVisualizationPage() {
                         x={user.x}
                         y={user.y + 4}
                         textAnchor="middle"
-                        fill="#FFFFFF"
-                        fontFamily="Spline Sans Mono, monospace"
+                        fill={textFill}
+                        fontFamily="JetBrains Mono, monospace"
                         fontSize={12}
                         fontWeight={600}
                       >
@@ -202,8 +236,8 @@ export function GraphVisualizationPage() {
                         x={user.x}
                         y={labelY}
                         textAnchor="middle"
-                        fill="#C2C6D6"
-                        fontFamily="Lato, sans-serif"
+                        fill="var(--color-on-surface-variant)"
+                        fontFamily="Inter, sans-serif"
                         fontSize={11}
                       >
                         {user.name}
@@ -217,12 +251,12 @@ export function GraphVisualizationPage() {
 
           {/* Vertex Inspector & C Adjacency List (4 cols) */}
           <aside aria-label="Vertex inspector" className="lg:col-span-4 flex flex-col gap-gutter-md">
-            <section className="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <section className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
                 <h2 className="font-title text-title-md text-on-surface">
                   {activeUser.name} ({activeUser.id})
                 </h2>
-                <span className="font-mono text-mono-sm text-secondary tabular-nums">
+                <span className="font-mono text-mono-sm text-secondary tabular-nums px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25">
                   deg = {incidentEdges.length}
                 </span>
               </div>
@@ -237,7 +271,7 @@ export function GraphVisualizationPage() {
             </section>
 
             {/* C Adjacency List Dump */}
-            <section className="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <section className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-title text-title-md text-on-surface">
                   Adjacency List (C)
@@ -250,7 +284,7 @@ export function GraphVisualizationPage() {
                     .filter((e) => e.u.id === u.id || e.v.id === u.id)
                     .map((e) => {
                       const peerId = e.u.id === u.id ? e.v.id : e.u.id;
-                      return `[${peerId}: ${e.weight.toFixed(2)}]`;
+                      return `[${peerId}: ${e.weight}]`;
                     });
                   const isCurrent = u.id === activeUserId;
                   return (
@@ -258,7 +292,7 @@ export function GraphVisualizationPage() {
                       key={u.id}
                       type="button"
                       onClick={() => setActiveUserId(u.id)}
-                      className={`text-left p-2 rounded border transition-colors duration-state-change cursor-pointer ${
+                      className={`text-left p-2 rounded-md border transition-colors duration-150 cursor-pointer ${
                         isCurrent
                           ? 'bg-surface-container-high border-primary'
                           : 'bg-surface-container border-outline-variant hover:border-secondary'
@@ -291,64 +325,16 @@ export function GraphVisualizationPage() {
             </p>
           </div>
 
-          <div className="w-full overflow-x-auto bg-surface-container-low border border-outline-variant rounded-md">
-            <table className="w-full min-w-[600px] text-left border-collapse">
-              <thead className="bg-surface-container border-b border-outline-variant">
-                <tr>
-                  <th scope="col" className="px-4 py-3 text-on-surface-variant w-36">
-                    <span className="font-label text-label-sm">Edge (u ↔ v)</span>
-                  </th>
-                  <th scope="col" className="px-4 py-3 text-on-surface-variant">
-                    <span className="font-label text-label-sm">Users</span>
-                  </th>
-                  <th scope="col" className="px-4 py-3 text-on-surface-variant">
-                    <span className="font-label text-label-sm">Shared Movies</span>
-                  </th>
-                  <th scope="col" className="px-4 py-3 text-on-surface-variant text-right w-28">
-                    <span className="font-label text-label-sm">Weight</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-outline-variant">
-                {edges.length === 0 ? (
-                  <tr>
-                    <td
-                      colSpan={4}
-                      className="px-4 py-4 text-center text-on-surface-variant font-body text-body-md"
-                    >
-                      No edges meet this weight threshold.
-                    </td>
-                  </tr>
-                ) : (
-                  edges.map((edge) => {
-                    const isIncident =
-                      edge.u.id === activeUserId || edge.v.id === activeUserId;
-                    return (
-                      <tr
-                        key={`${edge.u.id}-${edge.v.id}`}
-                        className={`${
-                          isIncident ? 'bg-surface-container' : 'hover:bg-surface-container'
-                        } transition-colors duration-state-change`}
-                      >
-                        <td className="px-4 py-3 text-primary tabular-nums font-mono text-mono-md whitespace-nowrap">
-                          {edge.u.id} ↔ {edge.v.id}
-                        </td>
-                        <td className="px-4 py-3 text-on-surface font-body text-body-md whitespace-nowrap">
-                          {edge.u.name} &amp; {edge.v.name}
-                        </td>
-                        <td className="px-4 py-3 text-on-surface-variant font-body text-body-sm">
-                          {edge.sharedTitles.join(', ')}
-                        </td>
-                        <td className="px-4 py-3 text-right text-secondary tabular-nums font-mono text-mono-md">
-                          {edge.weight.toFixed(2)}
-                        </td>
-                      </tr>
-                    );
-                  })
-                )}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            columns={EDGE_COLUMNS}
+            data={edges}
+            getRowKey={(edge) => `${edge.u.id}-${edge.v.id}`}
+            isRowHighlighted={(edge) =>
+              edge.u.id === activeUserId || edge.v.id === activeUserId
+            }
+            emptyMessage="No edges meet this weight threshold."
+            minWidthClassName="min-w-[600px]"
+          />
         </section>
       </main>
     </>
