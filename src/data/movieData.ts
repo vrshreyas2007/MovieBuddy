@@ -1,11 +1,11 @@
 import inceptionPoster from '../assets/posters/inception.jpg';
 import interstellarPoster from '../assets/posters/interstellar.jpg';
-import matrixPoster from '../assets/posters/the-matrix.png';
-import parasitePoster from '../assets/posters/parasite.png';
+import matrixPoster from '../assets/posters/the-matrix.jpg';
+import parasitePoster from '../assets/posters/parasite.jpg';
 import darkKnightPoster from '../assets/posters/the-dark-knight.jpg';
 import whiplashPoster from '../assets/posters/whiplash.jpg';
 import dunePoster from '../assets/posters/dune.jpg';
-import socialNetworkPoster from '../assets/posters/the-social-network.png';
+import socialNetworkPoster from '../assets/posters/the-social-network.jpg';
 
 export type PageId =
   | 'dashboard'
